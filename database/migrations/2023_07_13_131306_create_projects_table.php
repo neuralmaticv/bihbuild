@@ -14,15 +14,15 @@ return new class extends Migration
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->text('address'); // Add the 'address' field as a text (long string
-            $table->decimal('latitude', 8, 6)->default(0); // Add the 'latitude' field as a decimal with 10 total digits and 8 decimal places
-            $table->decimal('longitude', 8, 6)->default(0); // Add the 'longitude' field as a decimal with 11 total digits and 8 decimal places
-            //https://stackoverflow.com/a/1196429
+            $table->string('status'); 
+            $table->text('address'); 
+            $table->decimal('latitude', 8, 6)->default(0);
+            $table->decimal('longitude', 8, 6)->default(0);
             $table->text('description')->nullable();
             $table->date('start_date');
-            $table->date('end_date');
-            $table->decimal('area', 8, 2)->default(0); // Add the 'area' field as a decimal with 8 total digits and 2 decimal places
-            $table->integer('floors'); // Add the 'floors_number' field as an integer
+            $table->date('end_date')->nullable();
+            $table->decimal('area', 8, 2)->nullable();
+            $table->integer('floors')->nullable();
             $table->timestamps();
 
             $table->unsignedBigInteger('project_category_id');

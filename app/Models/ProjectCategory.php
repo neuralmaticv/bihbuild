@@ -12,6 +12,6 @@ class ProjectCategory extends Model
 
     public function projects()
     {
-        return $this->belongsToMany(Project::class, 'project_category');
+        return $this->belongsToMany(Project::class, 'project_categories');
     }
 }

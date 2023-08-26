@@ -11,13 +11,21 @@ class Project extends Model
 {
     use HasFactory;
     
-    public function categories()
+    public function category()
     {
-        return $this->belongsToMany(ProjectCategory::class, 'project_category');
+        return $this->belongsTo(ProjectCategory::class, 'project_category_id');
     }
 
     public function users()
     {
         return $this->belongsToMany(User::class, 'user_project');
+    }
+
+    public function getFinalYear() {
+        if ($this->end_date) {
+            return Carbon::parse($this->end_date)->year;
+        }
+        
+        return null;
     }
 }
