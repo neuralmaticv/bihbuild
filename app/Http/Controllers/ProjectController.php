@@ -48,4 +48,11 @@ class ProjectController extends Controller
 
         return redirect("/map")->with('success', 'Uspješno ste dodali projekat!');
     }
+
+    public function getProjectsByCategory(Request $request)
+    {
+        $categoryId = $request->query('category_id');
+        $projects = Project::where('project_category_id', $categoryId)->get();
+        return response()->json($projects);
+    }
 }
