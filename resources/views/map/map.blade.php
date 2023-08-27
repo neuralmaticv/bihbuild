@@ -8,25 +8,28 @@
                     <div>
                         <h3>Projekti</h3>
                         <ul>
-                            <li><a href="#" id="all-projects">Svi projekti</a></li>
+                            <li><a href="#svi-projekti" id="all-projects">Svi projekti</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3>Status projekta</h3>
                         <ul>
-                            <li><a href="#" id="under-construction">u izgradnji</a></li>
-                            <li><a href="#" id="planned">planirani</a></li>
-                            <li><a href="#" id="finished">završeni</a></li>
-                            <li><a href="#" id="suspended">obustavljeni</a></li>
+                            <li><a href="#u-izgradnji" id="under-construction">u izgradnji</a></li>
+                            <li><a href="#planirani" id="planned">planirani</a></li>
+                            <li><a href="#zavrseni" id="finished">završeni</a></li>
+                            <li><a href="#obustavjeni" id="suspended">obustavljeni</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3>Godina izgradnje</h3>
                         <ul>
-                            <li><a href="#" id="p23">2023</a></li>
-                            <li><a href="#" id="p22">2022</a></li>
-                            <li><a href="#" id="p21">2021</a></li>
-                            <li><a href="#" id="p20">2020</a></li>
+                            <li><a href="#2023" id="p23">2023</a></li>
+                            <li><a href="#2022" id="p22">2022</a></li>
+                            <li><a href="#2021" id="p21">2021</a></li>
+                            <li><a href="#2020" id="p20">2020</a></li>
+                            <li><a href="#before2020" id="p-before20">
+                                    < 2020</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -228,6 +231,8 @@
                 filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2021);
             } else if (filterType === 'final_year20') {
                 filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2020);
+            } else if (filterType === 'final_year_before2020') {
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) < 2020);
             }
 
             initMarkers();
@@ -243,5 +248,6 @@
         document.getElementById('p22').addEventListener('click', () => filterProjects('final_year22'));
         document.getElementById('p21').addEventListener('click', () => filterProjects('final_year21'));
         document.getElementById('p20').addEventListener('click', () => filterProjects('final_year20'));
+        document.getElementById('p-before20').addEventListener('click', () => filterProjects('final_year_before2020'));
     </script>
 </x-app-layout>
