@@ -9,25 +9,24 @@
                         <h3>Projekti</h3>
                         <ul>
                             <li><a href="#" id="all-projects">Svi projekti</a></li>
-                            <li><a href="#" id="user-projects">Samo korisnički projekti</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3>Status projekta</h3>
                         <ul>
-                            <li><a href="#" id="all-projects">u izgradnji</a></li>
-                            <li><a href="#" id="user-projects">u planu</a></li>
-                            <li><a href="#" id="user-projects">završeno</a></li>
-                            <li><a href="#" id="user-projects">obustavljeno</a></li>
+                            <li><a href="#" id="under-construction">u izgradnji</a></li>
+                            <li><a href="#" id="planned">planirani</a></li>
+                            <li><a href="#" id="finished">završeni</a></li>
+                            <li><a href="#" id="suspended">obustavljeni</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3>Godina izgradnje</h3>
                         <ul>
-                            <li><a href="#" id="all-projects">2023</a></li>
-                            <li><a href="#" id="user-projects">2022</a></li>
-                            <li><a href="#" id="user-projects">2021</a></li>
-                            <li><a href="#" id="user-projects">2020</a></li>
+                            <li><a href="#" id="p23">2023</a></li>
+                            <li><a href="#" id="p22">2022</a></li>
+                            <li><a href="#" id="p21">2021</a></li>
+                            <li><a href="#" id="p20">2020</a></li>
                         </ul>
                     </div>
                 </div>
@@ -36,7 +35,6 @@
             <div id='map-container'></div>
         </div>
     </div>
-
 
 
     <script src='https://unpkg.com/leaflet@1.8.0/dist/leaflet.js' crossorigin=''></script>
@@ -49,26 +47,25 @@
 
         let map, markers = [];
 
-        let apartmentIcon = L.divIcon({
-            className: 'custom-div-icon',
-            html: "<div class='marker-pin'></div><i class='material-icons'>apartment</i>",
-            iconSize: [30, 42],
-            iconAnchor: [15, 42]
-        });
+        const projectCategoryIcons = {
+            1: "apartment",
+            2: "corporate_fare",
+            3: "hotel",
+            4: "factory",
+            5: "assured_workload",
+            6: "engineering",
+        }
 
-        // let apartmentIcon = L.divIcon({
-        //     className: 'custom-div-icon',
-        //     html: "<div style='background-color:#c30b82;' class='marker-pin'></div><i class='material-icons'>apartment</i>",
-        //     iconSize: [30, 42],
-        //     iconAnchor: [15, 42]
-        // });
+        const projectStatusColor = {
+            "zavrsen": "#2c6e49",
+            "planiran": "#ffb703",
+            "obustavljen": "#d62828",
+            "u izgradnji": "#2c3e50",
+        }
 
-        // let apartmentIcon = L.divIcon({
-        //     className: 'custom-div-icon',
-        //     html: "<div style='background-color:#c30b82;' class='marker-pin'></div><i class='material-icons'>apartment</i>",
-        //     iconSize: [30, 42],
-        //     iconAnchor: [15, 42]
-        // });
+        let originalMarkersData = @json($projects);
+        let filteredMarkers = [];
+        filteredMarkers = originalMarkersData;
 
         function initMap() {
             let southWest = L.latLng(44.683911, 17.07723);
@@ -143,68 +140,108 @@
         ======================================== MARKERS ==================================================
         ===================================================================================================
         */
-        //let originalMarkersData = <?php echo json_encode($projects); ?>;
-        // let originalMarkersData = @json($projects);
-        // let filteredMarkers = originalMarkersData;
-        let originalMarkersData = [];
-
-        function initMarkers() {
-            filteredMarkers = @json($projects);;
-
-            for (let index = 0; index < filteredMarkers.length; index++) {
-
-                const data = filteredMarkers[index];
-                console.log(data);
-
-                const position = [data.latitude, data.longitude]
-                const marker = generateMarker(data, position, index);
-                marker.addTo(map).bindPopup(`${data.name}<br>${data.address}<br>${data.area}<br>${data.floors}`);
-                map.panTo(position);
-                markers.push(marker)
-            }
-        }
-
-        function generateMarker(data, position, index) {
-            const marker = L.marker(position, {
-                    icon: apartmentIcon,
-                    draggable: data.draggable
-                })
-                .on('click', (event) => markerClicked(event, index))
-                .on('dragend', (event) => markerDragEnd(event, index));
-
-            return marker;
-        }
-
-        function mapClicked($event) {
-            console.log(map);
-            console.log($event.latlng.lat, $event.latlng.lng);
-        }
-
-        function markerDragEnd($event, index) {
-            console.log(map);
-            console.log($event.target.getLatLng());
-        }
-
-        // click event listeners for filter options
-        document.getElementById('all-projects').addEventListener('click', () => filterProjects('all'));
-        document.getElementById('user-projects').addEventListener('click', () => filterProjects('user'));
-
-        function filterProjects(filterType) {
-            clearMarkers();
-            if (filterType === 'all') {
-                filteredMarkers = originalMarkersData;
-            } else if (filterType === 'user') {
-                filteredMarkers = originalMarkersData.filter(marker => marker.user_created ===
-                    1); // TOOD: 
-            }
-            initMarkers();
-        }
-
         function clearMarkers() {
             for (const marker of markers) {
                 marker.remove();
             }
             markers = [];
         }
+
+        function markerClicked(event, index, data) {
+            const marker = markers[index];
+
+            const popupContent = `
+                <div class="custom-popup">
+                    <b>${data.name}</b><br>
+                    Adresa: ${data.address}<br>
+                    Površina: ${data.area}<br>
+                    Spratnost: ${data.floors}
+                </div>
+            `;
+            const popup = L.popup({
+                    closeButton: true,
+                    className: 'custom-popup'
+                })
+                .setLatLng(marker.getLatLng())
+                .setContent(popupContent)
+                .openOn(map);
+        }
+
+        function generateMarker(data, position, index, categoryIconClass, statusColor) {
+            const markerIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: `<div style='background-color:${statusColor};' class='marker-pin'></div><i class='material-icons'>${categoryIconClass}</i>`,
+                iconSize: [30, 42],
+                iconAnchor: [15, 42]
+            });
+
+            const marker = L.marker(position, {
+                    icon: markerIcon
+                })
+                .on('click', (event) => markerClicked(event, index, data))
+
+            return marker;
+        }
+
+        function initMarkers() {
+            clearMarkers();
+
+            for (let index = 0; index < filteredMarkers.length; index++) {
+
+                const data = filteredMarkers[index];
+                // console.log(data);
+
+                const position = [data.latitude, data.longitude]
+                const marker = generateMarker(data, position, index, projectCategoryIcons[data.project_category_id],
+                    projectStatusColor[
+                        data.status]);
+                marker.addTo(map)
+                map.panTo(position);
+                markers.push(marker)
+            }
+        }
+
+
+        function extractYearFromDate(dateString) {
+            const date = new Date(dateString);
+            return date.getFullYear();
+        }
+
+        function filterProjects(filterType) {
+            clearMarkers();
+
+            if (filterType === 'all') {
+                filteredMarkers = originalMarkersData;
+            } else if (filterType === 'construction') {
+                filteredMarkers = originalMarkersData.filter(project => project.status === 'u izgradnji');
+            } else if (filterType === 'planned') {
+                filteredMarkers = originalMarkersData.filter(project => project.status === 'u planu');
+            } else if (filterType === 'finished') {
+                filteredMarkers = originalMarkersData.filter(project => project.status === 'zavrsen');
+            } else if (filterType === 'suspended') {
+                filteredMarkers = originalMarkersData.filter(project => project.status === 'obustavljen');
+            } else if (filterType === 'final_year23') {
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2023);
+            } else if (filterType === 'final_year22') {
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2022);
+            } else if (filterType === 'final_year21') {
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2021);
+            } else if (filterType === 'final_year20') {
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2020);
+            }
+
+            initMarkers();
+        }
+
+        // click event listeners for filter options
+        document.getElementById('all-projects').addEventListener('click', () => filterProjects('all'));
+        document.getElementById('under-construction').addEventListener('click', () => filterProjects('construction'));
+        document.getElementById('planned').addEventListener('click', () => filterProjects('planned'));
+        document.getElementById('finished').addEventListener('click', () => filterProjects('finished'));
+        document.getElementById('suspended').addEventListener('click', () => filterProjects('suspended'));
+        document.getElementById('p23').addEventListener('click', () => filterProjects('final_year23'));
+        document.getElementById('p22').addEventListener('click', () => filterProjects('final_year22'));
+        document.getElementById('p21').addEventListener('click', () => filterProjects('final_year21'));
+        document.getElementById('p20').addEventListener('click', () => filterProjects('final_year20'));
     </script>
 </x-app-layout>
