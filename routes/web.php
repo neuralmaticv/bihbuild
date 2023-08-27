@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\ProjectCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,7 +22,7 @@ Route::get('/', function () {
 })->name('main');
 
 Route::get('/panel', function () {
-    return view('panel');
+    return view('panel', ['categories' => ProjectCategory::all()]);
 })->middleware(['auth', 'verified'])->name('panel');
 
 Route::get('/map', [MapController::class, 'index'])->name('map');
@@ -39,7 +41,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/panel', [ProjectController::class, 'store'])->name('projects.store');
 });
+
 
 require __DIR__.'/auth.php';
 
