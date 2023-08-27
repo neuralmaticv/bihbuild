@@ -29,18 +29,18 @@ class DatabaseSeeder extends Seeder
             'password' => 'gubanjaluka123',
         ]);
 
-        $aragosta = User::factory()->create([
+        $aragostaUser = User::factory()->create([
             'name' => 'Aragosta Invest',
             'email' => 'office@aragostainvest.com',
             'password' => 'aragosta123',
         ]);
 
-        $admin = Role::create([
+        $adminRole = Role::create([
             'name' => 'admin',
             'description' => 'Administrator',
         ]);
 
-        $user = Role::create([
+        $userRole = Role::create([
             'name' => 'user',
             'description' => 'Korisnik',
         ]);
@@ -48,40 +48,44 @@ class DatabaseSeeder extends Seeder
         DB::table('user_role')->insert([
             [
                 'user_id' => $adminUser->id,
-                'role_id' => $admin->id,
+                'role_id' => $adminRole->id,
             ],
             [
                 'user_id' => $gublUser->id,
-                'role_id' => $user->id,
-            ]
+                'role_id' => $userRole->id,
+            ],
+            [
+                'user_id' => $aragostaUser->id,
+                'role_id' => $userRole->id,
+            ],
         ]);
 
-        $stambeni = ProjectCategory::create([
+        $apartmentCategory = ProjectCategory::create([
             'name' => 'Stambeni objekat',
             'description' => 'Stambeni objekti, kuće, stambene zgrade/kompleksi i sl.',
         ]);
 
-        $poslovni = ProjectCategory::create([
+        $businessCategory = ProjectCategory::create([
             'name' => 'Poslovni objekat',
             'description' => 'Poslovni objekti, poslovne zgrade/kompleksi,tržni centri i sl.',
         ]);
 
-        $ugostiteljski = ProjectCategory::create([
+        $hospitalityCategory = ProjectCategory::create([
             'name' => 'Ugostiteljski objekat',
             'description' => 'Ugostiteljski objekti, restorani, kafići, hoteli i sl.',
         ]);
 
-        $industrijski = ProjectCategory::create([
+        $industryCategory = ProjectCategory::create([
             'name' => 'Industrijski objekat',
             'description' => 'Industrijski objekti, fabrike, proizvodni pogoni i sl.',
         ]);
 
-        $javni = ProjectCategory::create([
+        $publicCategory = ProjectCategory::create([
             'name' => 'Javni objekat',
             'description' => 'Javni objekti, škole, vrtići, bolnice, muzeji, stadioni i sl.',
         ]);
 
-        $infrastrukturni = ProjectCategory::create([
+        $infrastructureCategory = ProjectCategory::create([
             'name' => 'Infrastrukturni objekat',
             'description' => 'Infrastrukturni objekti, putevi, mostovi, tuneli, vodovodne mreže i sl.',
         ]);
@@ -89,6 +93,7 @@ class DatabaseSeeder extends Seeder
 
         $aragosta_spo1 = Project::create([
             'name' => 'SteLa',
+            'status' => 'u izgradnji',
             'address' => 'Branka Popovića',
             'latitude' => 44.805191,
             'longitude' => 17.208597,
@@ -97,11 +102,12 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2025-07-01',
             'area' => 4235.00,
             'floors' => 5,
-            'project_category_id' => $stambeni->id,
+            'project_category_id' => $apartmentCategory->id,
         ]);
 
         $aragosta_spo2 = Project::create([
             'name' => 'Neopolis',
+            'status' => 'u izgradnji',
             'address' => 'Skendera Kulenovića',
             'latitude' => 44.763043,
             'longitude' => 17.183248,
@@ -110,11 +116,12 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2025-07-01',
             'area' => 4235.00,
             'floors' => 5,
-            'project_category_id' => $stambeni->id,
+            'project_category_id' => $apartmentCategory->id,
         ]);
         
         $aragosta_spo3 = Project::create([
             'name' => 'Casa Jelena 2',
+            'status' => 'zavrsen',
             'address' => 'Boška Tošića',
             'latitude' => 44.762429,
             'longitude' => 17.199119,
@@ -123,11 +130,12 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2025-07-01',
             'area' => 4235.00,
             'floors' => 7,
-            'project_category_id' => $stambeni->id,
+            'project_category_id' => $apartmentCategory->id,
         ]);
 
         $aragosta_spo4 = Project::create([
             'name' => 'Casa Jelena 3',
+            'status' => 'u izgradnji',
             'address' => 'Boška Tošića',
             'latitude' => 44.762137,
             'longitude' => 17.198922,
@@ -136,30 +144,46 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2025-07-01',
             'area' => 4235.00,
             'floors' => 8,
-            'project_category_id' => $stambeni->id,
+            'project_category_id' => $apartmentCategory->id,
+        ]);
+
+        $sarajevo_spo1 = Project::create([
+            'name' => 'Roof Gardens',
+            'status' => 'u izgradnji',
+            'address' => 'Sarajevo - Trebević', 
+            'latitude' => 43.844036,
+            'longitude' =>  18.420087,
+            'description' => 'Roof Gardens se prostire na skoro 30 hiljada kvadratnih metara i raspolagati će sa 126 stanova i pratećim poslovnim segmentom.',
+            'start_date' => '2021-06-19',
+            'end_date' => '2025-07-01',
+            'area' => 29500.00,
+            'floors' => 6,
+            'project_category_id' => $apartmentCategory->id,
         ]);
 
         DB::table('user_project')->insert([
             [
-                'user_id' => $aragosta->id,
+                'user_id' => $aragostaUser->id,
                 'project_id' => $aragosta_spo1->id,
             ],
             [
-                'user_id' => $aragosta->id,
+                'user_id' => $aragostaUser->id,
                 'project_id' => $aragosta_spo2->id,
             ],
             [
-                'user_id' => $aragosta->id,
+                'user_id' => $aragostaUser->id,
                 'project_id' => $aragosta_spo3->id,
             ],
             [
-                'user_id' => $aragosta->id,
+                'user_id' => $aragostaUser->id,
                 'project_id' => $aragosta_spo4->id,
             ],
         ]);
 
-        $rekonstrukcija1 = Project::create([
+
+        $gubl_rekonstrukcija1 = Project::create([
             'name' => 'Rekonstrukcija kuće Milanovića',
+            'status' => 'u izgradnji',
             'address' => 'Bana Milosavljevića 24',
             'latitude' => 44.773311,
             'longitude' => 17.193912,
@@ -168,47 +192,140 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2024-06-01',
             'area' => 4235.00,
             'floors' => 2,
-            'project_category_id' => $javni->id,
+            'project_category_id' => $publicCategory->id,
         ]);
 
-        $obnova1 = Project::create([
+        $gubl_rekonstrukcija2 = Project::create([
             'name' => 'Održavanje bedema i postavljanje osvjetljenja na tvrđavi Kastel',
+            'status' => 'u izgradnji',
             'address' => 'Banja Luka',
             'latitude' => 44.766592,
             'longitude' => 17.190667,
             'description' => 'Postavljanje dekorativnog osvjetljenja na tvrđavi Kastel.',
             'start_date' => '2023-06-24',
             'end_date' => '2023-10-01',
-            'area' => 0,
-            'floors' => 0,
-            'project_category_id' => $javni->id,
+            'project_category_id' => $publicCategory->id,
         ]);
 
-        $infrastruktura1 = Project::create([
+
+        $gubl_infrastruktura1 = Project::create([
             'name' => 'Izgradnja mosta preko rijeke Vrbas',
+            'status' => 'u izgradnji',
             'address' => 'naselje Česma',
             'latitude' => 44.781619,
             'longitude' => 17.221656,
             'description' => 'Izgradnja mosta preko rijeke Vrbas u naselju Česma. Dužina mosta je 172,7 metara i širina 16 metara sa dvije saobraćajne trake, obostranim pješačkim i biciklističkim stazama.',
             'start_date' => '2022-11-01',
             'end_date' => '2025-11-01',
-            'area' => 0,
-            'floors' => 0,
-            'project_category_id' => $infrastrukturni->id,
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $gubl_infrastruktura2 = Project::create([
+            'name' => 'Izgradnja pješačkih i biciklističkih staza',
+            'status' => 'u izgradnji',
+            'address' => 'naselje Derviši',
+            'latitude' => 44.831831,
+            'longitude' =>  17.218586,
+            'description' => 'Izgradnja trotoara i biciklističke staze do opštine Laktaši.',
+            'start_date' => '2023-06-01',
+            'end_date' => '2023-10-01',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $gubl_infrastruktura3 = Project::create([
+            'name' => 'Izgradnja turbo kružnog toka',
+            'status' => 'zavrsen',
+            'address' => 'raskrsnica Ulice olimpijskih pobjednika i Gundulićeve ulice',
+            'latitude' =>  44.778500, 
+            'longitude' =>  17.202952,
+            'description' => 'Kružni tok koji reguliše saobraćaj između Gundulićeve ulice, Ulice olimpijskih pobjednika, pa sve do istočnog tranzita.',
+            'start_date' => '2023-03-10',
+            'end_date' => '2023-04-13',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $gubl_poslovni = Project::create([
+            'name' => 'Naučno-tehnološki park',
+            'status' => 'u planu',
+            'address' => 'Kampus Univerziteta u Banjoj Luci',
+            'latitude' =>  44.772876,
+            'longitude' =>  17.211038,
+            'description' => 'NTP Banja Luka',
+            'floors' => 4,
+            'start_date' => '2024-05-05',
+            'project_category_id' => $publicCategory->id,
+        ]);
+
+        $acfbih_infrastruktura1 = Project::create([
+            'name' => 'Most Počitelj',
+            'status' => 'zavrsen',
+            'address' => 'Počitelj',
+            'latitude' =>  43.149726,
+            'longitude' =>  17.736058,
+            'description' => 'Most Počitelj dužine 980 m. Most Počitelj je kontinurani prednapeti armiranobetonski most sandučastog poprečnog presjeka, građen tehnologijom slobodne konzolne gradnje. Stubovi mosta su visoki 92,97,92,91,88 i 66 m.',
+            'start_date' => '2019-06-18',
+            'end_date' => '2023-07-06',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $bd_infrastruktura2 = Project::create([
+            'name' => 'Obilaznica oko Brčkog',
+            'status' => 'zavrsen',
+            'address' => 'Brčko',
+            'latitude' =>  44.831790,
+            'longitude' =>  18.797805,
+            'description' => 'Obilaznica oko grada Brčko, duga 18,86km',
+            'start_date' => '2015-08-01',
+            'end_date' => '2019-07-12',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $bl_hotel1 = Project::create([
+            'name' => 'Hotel Palas',
+            'status' => 'u izgradnji',
+            'address' => 'Banja Luka',
+            'latitude' =>  44.769577,
+            'longitude' =>  17.189128,
+            'description' => 'Izgradnja hotela visokog više od stotinu metara sa spa centrom, restoranom, vidikovcem, kongresnom dvoranom.',
+            'floors' => 15,
+            'start_date' => '2023-05-19',
+            'end_date' => '2025-05-01',
+            'project_category_id' => $hospitalityCategory->id,
+        ]);
+
+        $bl_poslovni1 = Project::create([
+            'name' => 'Poslovni kompleks Zenit',
+            'status' => 'zavrsen',
+            'address' => 'Banja Luka',
+            'latitude' =>  44.776644,
+            'longitude' =>  17.197973,
+            'description' => 'Poslovni kompleks',
+            'floors' => 6,
+            'start_date' => '2019-04-01',
+            'end_date' => '2021-01-01',
+            'project_category_id' => $businessCategory->id,
         ]);
 
         DB::table('user_project')->insert([
             [
                 'user_id' => $gublUser->id,
-                'project_id' => $rekonstrukcija1->id,
+                'project_id' => $gubl_infrastruktura1->id,
             ],
             [
                 'user_id' => $gublUser->id,
-                'project_id' => $obnova1->id,
+                'project_id' => $gubl_infrastruktura2->id,
             ],
             [
                 'user_id' => $gublUser->id,
-                'project_id' => $infrastruktura1->id,
+                'project_id' => $gubl_infrastruktura3->id,
+            ],
+            [
+                'user_id' => $gublUser->id,
+                'project_id' => $gubl_rekonstrukcija1->id,
+            ],
+            [
+                'user_id' => $gublUser->id,
+                'project_id' => $gubl_rekonstrukcija2->id,
             ],
         ]);
     }
