@@ -1,0 +1,152 @@
+<x-app-layout>
+    <div class="lg:flex-grow flex flex-col items-center justify-center">
+        <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg h-screen lg:w-4/5 md:w-5/6 sm:w-5/6">
+            <div class="m-10">
+                <a href="/panel/create">
+                    <button type="submit" class="px-4 py-2 text-black font-bold rounded-lg" id="new-project-btn">
+                        Novi projekat
+                    </button>
+                </a>
+            </div>
+
+
+            <div class="bg-indigo-600 text-white flex flex-col" id="project-preview-section">
+                <div class="p-8 flex flex-1 items-start overflow-auto">
+                    <div class="flex-shrink-0 text-sm sticky top-0">
+                        @foreach ($categories as $category)
+                            <div class="flex items-center text-white mb-3">
+                                <a href="#" class="category-link"
+                                    data-category-id="{{ $category->id }}">{{ $category->name }}</a>
+                                <span
+                                    class="italic text-sm ml-1 text-white text-opacity-60">({{ $category->projects->count() }})</span>
+                            </div>
+                        @endforeach
+                        <div class="text-xs text-white text-opacity-70">
+                            <p>Legenda:</p>
+                            <ul>
+                                <li>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                        style='background-color:#2c6e49'>
+                                    </div>
+                                    Projekat je završen
+                                </li>
+                                <li>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1" style='background-color:#fff'>
+                                    </div>
+                                    Projekat je u izgradnji
+                                </li>
+                                <li>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                        style='background-color:#ffb703'>
+                                    </div>
+                                    Projekat je planiran
+                                </li>
+                                <li>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                        style='background-color:#d62828'>
+                                    </div>
+                                    Projekat je obustavljen
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div class="flex-1 pl-10">
+                        <div class="project-list">
+                            <!-- render projects here -->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Get the elements
+        const projectCategoryIcons = {
+            1: "apartment",
+            2: "corporate_fare",
+            3: "hotel",
+            4: "factory",
+            5: "assured_workload",
+            6: "engineering",
+        }
+
+        const projectStatusColor = {
+            "zavrsen": "#2c6e49",
+            "planiran": "#ffb703",
+            "obustavljen": "#d62828",
+            "u izgradnji": "#fff",
+        }
+        const categoryLinks = document.querySelectorAll('.category-link');
+        const projectList = document.querySelector('.project-list');
+        let activeCategoryId = null;
+
+
+        // Attach click event to each category link
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', async (event) => {
+                event.preventDefault();
+
+
+                const categoryId = link.getAttribute('data-category-id');
+
+                if (categoryId === activeCategoryId) {
+                    // Clicked on the same category, hide the projects and reset activeCategoryId
+                    projectList.innerHTML = '';
+                    activeCategoryId = null;
+                    return;
+                }
+
+                const response = await fetch(`/panel/get-projects?category_id=${categoryId}`);
+                const projects = await response.json();
+
+                // Render projects in the project list
+                projectList.innerHTML = projects.map(project => `
+                                    <div class="flex mb-8">
+                                        <div class="flex flex-col items-center mt-1 mr-2">
+                                            <i class='material-icons' style='color:${projectStatusColor[project.status]}'">
+                                                ${projectCategoryIcons[project.project_category_id]}
+                                            </i>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <h3 class="text-sm mb-1 text-white font-bold">${project.name}</h3>
+                                            <div class="text-sm text-white">
+                                                Adresa: <span class="text-xs text-white text-opacity-70">${project.address}</span>
+                                                | Početak radova: <span class="text-xs text-white text-opacity-70">${project.start_date}</span> 
+                                                ${
+                                                    project.end_date !== null ?
+                                                    `| Kraj radova: <span class="text-xs text-white text-opacity-70">${project.end_date}</span>`:
+                                                    '| Kraj radova: <span class="text-xs text-white text-opacity-70">nije poznat</span>'
+                                                }
+                                                ${
+                                                    project.area !== null ?
+                                                    `| Površina: <span class="text-xs text-white text-opacity-70">${project.area} m<sup>2</sup></span>`:
+                                                    ''
+                                                }
+                                                ${
+                                                    project.floors !== null ?
+                                                    `| Spratnost: <span class="text-xs text-white text-opacity-70">${project.floors}</span>`:
+                                                    ''
+                                                }
+                                            </div>
+                                            <h4 class="text-xs text-white text-opacity-60 italic">${project.description}</h4>
+                                        </div>
+                                        <button class="text-indigo-300 flex-shrink-0 ml-2">
+                                            <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round" class="w-6 h-6" viewBox="0 0 24 24">
+                                                <circle cx="12" cy="12" r="1" />
+                                                <circle cx="19" cy="12" r="1" />
+                                                <circle cx="5" cy="12" r="1" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                `).join('');
+                activeCategoryId = categoryId;
+            });
+        });
+    </script>
+</x-app-layout>

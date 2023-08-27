@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Project;
 use App\Models\ProjectCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MapController;
@@ -22,8 +23,25 @@ Route::get('/', function () {
 })->name('main');
 
 Route::get('/panel', function () {
-    return view('panel', ['categories' => ProjectCategory::all()]);
+    if ($user = auth()->user()->roles->contains('name', 'admin')) {
+        $projects = Project::all();
+    } else {
+        $projects = auth()->user()->projects;
+    }
+
+    return view('dashboard/panel', 
+    [
+        'categories' => ProjectCategory::with('projects')->get(),
+        'projects' => $projects
+    ]);
 })->middleware(['auth', 'verified'])->name('panel');
+
+Route::get('/panel/create', function () {
+    return view('dashboard/create', 
+    [
+        'categories' => ProjectCategory::all()
+    ]);
+})->middleware(['auth', 'verified'])->name('projects.create');
 
 Route::get('/map', [MapController::class, 'index'])->name('map');
 
@@ -41,9 +59,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::post('/panel', [ProjectController::class, 'store'])->name('projects.store');
+    Route::post('/panel/create', [ProjectController::class, 'store'])->name('projects.store');
 });
-
+Route::get('/panel/get-projects', [ProjectController::class, 'getProjectsByCategory'])->name('get-projects');
 
 require __DIR__.'/auth.php';
 
