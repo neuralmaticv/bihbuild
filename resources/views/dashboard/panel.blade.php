@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="lg:flex-grow flex flex-col items-center justify-center">
-        <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg h-screen lg:w-4/5 md:w-5/6 sm:w-5/6">
+        <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg lg:w-4/5 md:w-5/6 sm:w-5/6">
             <div class="m-10">
                 <a href="/panel/create">
                     <button type="submit" class="px-4 py-2 text-black font-bold rounded-lg" id="new-project-btn">
@@ -60,7 +60,46 @@
                     </div>
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
+                @if ($user = auth()->user()->roles->contains('name', 'admin'))
+                    <div class="p-4">
+                        <div class="bg-white shadow-md rounded-lg p-6 h-full">
+                            <div class="card-body">
+                                <h1>{{ $users_by_m->options['chart_title'] }}</h1>
+                                {!! $users_by_m->renderHtml() !!}
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="p-4">
+                        <!-- ... -->
+                    </div>
+                @endif
+
+                <div class="p-4">
+                    <div class="card-body">
+                        <h1>{{ $projects_by_m->options['chart_title'] }}</h1>
+                        {!! $projects_by_m->renderHtml() !!}
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="card-body">
+                        <h1>{{ $projects_by_t->options['chart_title'] }}</h1>
+                        {!! $projects_by_t->renderHtml() !!}
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="card-body w-80 h-80">
+                        <h1>{{ $projects_by_status->options['chart_title'] }}</h1>
+                        {!! $projects_by_status->renderHtml() !!}
+                    </div>
+                </div>
+                {!! $users_by_m->renderChartJsLibrary() !!}
+                {!! $users_by_m->renderJs() !!}
+                {!! $projects_by_status->renderJs() !!}
+                {!! $projects_by_m->renderJs() !!}
+                {!! $projects_by_t->renderJs() !!}
+            </div>
         </div>
     </div>
 
