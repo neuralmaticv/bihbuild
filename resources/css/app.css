@@ -155,3 +155,20 @@ footer {
     background-color: rgba(44, 62, 80, 0.9);
     color: #fff;
 }
+
+.item-dot {
+    background-color: rgba(44, 62, 80, 03);
+}
+
+.item-dot-active {
+    background-color: rgb(255, 183, 3);
+}
+.item-dot-suspended {
+    background-color: #d62828;
+}
+.item-dot-planned {
+    background-color: #8ecae6;
+}
+.item-dot-finished {
+    background-color: #08a045;
+}
