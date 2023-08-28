@@ -11,6 +11,7 @@
                         <label for="name" class="block font-medium text-gray-700">Naziv projekta*</label>
                         <input type="text" id="name" name="name" class="mt-1 p-2 border rounded-lg w-full"
                             required value="{{ old('name') }}">
+
                         @error('name')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -20,6 +21,10 @@
                         <label for="address" class="block font-medium text-gray-700">Adresa*</label>
                         <input type="text" id="address" name="address" class="mt-1 p-2 border rounded-lg w-full"
                             required value="{{ old('address') }}">
+
+                        @error('address')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="map-form">
                         <div id="map-form"></div>
@@ -58,12 +63,13 @@
                     <div>
                         <label for="status">Status projekta*</label>
                         <select name="status" id="status">
-                            <option value=""></option>
+                            <option value="none" selected disabled hidden>Izaberite status</option>
                             <option value="u izgradnji">U izgradnji</option>
                             <option value="zavrsen">Završen</option>
                             <option value="u planu">U planu</option>
                             <option value="obustavljen">Obustavljen</option>
                         </select>
+
                         @error('status')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -72,12 +78,13 @@
                     <div>
                         <label for="project_category_id">Kategorija projekta*</label>
                         <select name="project_category_id" id="category">
-                            <option value=""></option>
+                            <option value="none" selected disabled hidden>Izaberite kategoriju</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}
                                 </option>
                             @endforeach
                         </select>
+
                         @error('project_category_id')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -87,6 +94,7 @@
                         <label for="start_date" class="block font-medium text-gray-700">Početak radova*</label>
                         <input type="date" id="start_date" name="start_date"
                             class="mt-1 p-2 border rounded-lg w-full" required value="{{ old('start_date') }}">
+
                         @error('start_date')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -96,15 +104,17 @@
                         <label for="end_date" class="block font-medium text-gray-700">Kraj radova</label>
                         <input type="date" id="end_date" name="end_date" class="mt-1 p-2 border rounded-lg w-full"
                             value="{{ old('end_date') }}">
+
                         @error('end_date')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="area" class="block font-medium text-gray-700">Površina</label>
+                        <label for="area" class="block font-medium text-gray-700">Površina u m<sup>2</sup></label>
                         <input type="number" step="any" id="area" name="area"
                             class="mt-1 p-2 border rounded-lg w-full" value="{{ old('area') }}">
+
                         @error('area')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -114,13 +124,17 @@
                         <label for="floors" class="block font-medium text-gray-700">Broj spratova</label>
                         <input type="number" id="floors" name="floors" class="mt-1 p-2 border rounded-lg w-full"
                             value="{{ old('floors') }}">
+
                         @error('floors')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div class="flex flex-col items-center">
-                        <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded-lg">Dodaj</button>
+                        <button type="submit"
+                            class="px-4 py-3 bg-green-600 text-white font-bold rounded-xl flex items-center">
+                            <i class='material-icons mr-2'>add_location</i>
+                            Dodaj projekat</button>
                     </div>
                 </form>
             </div>
