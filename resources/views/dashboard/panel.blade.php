@@ -2,7 +2,7 @@
     <div class="lg:flex-grow flex flex-col items-center justify-center">
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg lg:w-4/5 md:w-5/6 sm:w-5/6">
             <div class="m-10">
-                <a href="/panel/create">
+                <a href="/projects/create">
                     <button type="submit" class="px-4 py-2 text-black font-bold rounded-lg" id="new-project-btn">
                         Novi projekat
                     </button>
@@ -25,25 +25,22 @@
                             <p>Legenda:</p>
                             <ul>
                                 <li>
-                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                        style='background-color:#2c6e49'>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-finished">
                                     </div>
                                     Projekat je završen
                                 </li>
                                 <li>
-                                    <div class="w-2 h-2 rounded-full inline-block mr-1" style='background-color:#fff'>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-active">
                                     </div>
                                     Projekat je u izgradnji
                                 </li>
                                 <li>
-                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                        style='background-color:#ffb703'>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-planned">
                                     </div>
                                     Projekat je planiran
                                 </li>
                                 <li>
-                                    <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                        style='background-color:#d62828'>
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-suspended">
                                     </div>
                                     Projekat je obustavljen
                                 </li>
@@ -121,10 +118,10 @@
         }
 
         const projectStatusColor = {
-            "zavrsen": "#2c6e49",
-            "planiran": "#ffb703",
+            "zavrsen": "#08a045",
+            "u planu": "#8ecae6",
             "obustavljen": "#d62828",
-            "u izgradnji": "#fff",
+            "u izgradnji": "#ffb703",
         }
         const categoryLinks = document.querySelectorAll('.category-link');
         const projectList = document.querySelector('.project-list');
@@ -180,8 +177,8 @@
                                             </div>
                                             <h4 class="text-xs text-white text-opacity-60 italic">${project.description}</h4>
                                         </div>
-                                        <button class="text-indigo-300 flex-shrink-0 ml-2">
-                                            <a href="panel/edit" title="Uredi">
+                                        <button class="text-slate-300 flex-shrink-0 ml-2">
+                                            <a href="projects/${project.id}/edit" title="Uredi">
                                                 <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
                                                     stroke-linejoin="round" class="w-6 h-6" viewBox="0 0 24 24">
                                                     <circle cx="12" cy="12" r="1" />
