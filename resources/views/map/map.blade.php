@@ -198,9 +198,9 @@
                     <p><b>Adresa:</b> ${data.address}</p>
                     <p><b>Kategorija:</b> ${data.category.name}</p>
                     <p><b>Početak radova:</b> ${data.start_date}</p>
-                    <p><b>Kraj radova:</b> ${data.end_date ? data.end_date : "nepoznat"}</p>
-                    <p><b>Površina:</b> ${data.area ? data.area : "nepoznata"}</p>
-                    <p><b>Spratnost:</b> ${data.floors ? data.floors : "nepoznata"}</p>
+                    <p><b>Kraj radova:</b> ${data.end_date ? data.end_date : 'nepoznat'}</p>
+                    ${data.area ? `<p><b>Površina:</b> ${data.area}</p>` : ''}
+                    ${data.floors ? `<p><b>Spratnost:</b> ${data.floors}</p>` : ''}
                     <p><b>Opis:</b><br>${data.description}</</p>
                     @auth
                         <a href="projects/${data.id}/edit" title="Uredi" class="flex items-center justify-end mt-3">
