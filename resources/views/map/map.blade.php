@@ -192,11 +192,22 @@
             const marker = markers[index];
 
             const popupContent = `
-                <div class="custom-popup">
-                    <b>${data.name}</b><br>
-                    Adresa: ${data.address}<br>
-                    Površina: ${data.area}<br>
-                    Spratnost: ${data.floors}
+            <div class="p-4 rounded-lg shadow-amber-500 shadow-md custom-popup">
+                    <h2 class="text-xl font-semibold mb-3">${data.name}</h2>
+                    <p><b>Status:</b> ${data.status}</p>
+                    <p><b>Adresa:</b> ${data.address}</p>
+                    <p><b>Kategorija:</b> ${data.category.name}</p>
+                    <p><b>Početak radova:</b> ${data.start_date}</p>
+                    <p><b>Kraj radova:</b> ${data.end_date ? data.end_date : "nepoznat"}</p>
+                    <p><b>Površina:</b> ${data.area ? data.area : "nepoznata"}</p>
+                    <p><b>Spratnost:</b> ${data.floors ? data.floors : "nepoznata"}</p>
+                    <p><b>Opis:</b><br>${data.description}</</p>
+                    @auth
+                        <a href="projects/${data.id}/edit" title="Uredi" class="flex items-center justify-end mt-3">
+                            <i class="material-icons ml-1">edit</i>
+                            Uredi
+                        </a>
+                    @endauth
                 </div>
             `;
             const popup = L.popup({
