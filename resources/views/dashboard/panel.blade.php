@@ -63,7 +63,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
                 @if ($user = auth()->user()->roles->contains('name', 'admin'))
                     <div class="p-4">
-                        <div class="bg-white shadow-md rounded-lg p-6 h-full">
+                        <div class="bg-white shadow-xl rounded-lg p-6 h-full">
                             <div class="card-body">
                                 <h1>{{ $users_by_m->options['chart_title'] }}</h1>
                                 {!! $users_by_m->renderHtml() !!}
@@ -77,21 +77,27 @@
                 @endif
 
                 <div class="p-4">
-                    <div class="card-body">
-                        <h1>{{ $projects_by_m->options['chart_title'] }}</h1>
-                        {!! $projects_by_m->renderHtml() !!}
+                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
+                        <div class="card-body">
+                            <h1>{{ $projects_by_m->options['chart_title'] }}</h1>
+                            {!! $projects_by_m->renderHtml() !!}
+                        </div>
                     </div>
                 </div>
                 <div class="p-4">
-                    <div class="card-body">
-                        <h1>{{ $projects_by_t->options['chart_title'] }}</h1>
-                        {!! $projects_by_t->renderHtml() !!}
+                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
+                        <div class="card-body">
+                            <h1>{{ $projects_by_t->options['chart_title'] }}</h1>
+                            {!! $projects_by_t->renderHtml() !!}
+                        </div>
                     </div>
                 </div>
                 <div class="p-4">
-                    <div class="card-body w-80 h-80">
-                        <h1>{{ $projects_by_status->options['chart_title'] }}</h1>
-                        {!! $projects_by_status->renderHtml() !!}
+                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
+                        <div class="card-body w-80 h-80">
+                            <h1>{{ $projects_by_status->options['chart_title'] }}</h1>
+                            {!! $projects_by_status->renderHtml() !!}
+                        </div>
                     </div>
                 </div>
                 {!! $users_by_m->renderChartJsLibrary() !!}

@@ -3,36 +3,73 @@
     <div class="map-view">
         <div class="map-section">
             <div class="options-section">
-                <h2>Izaberite prikaz</h2>
-                <div class="filters">
-                    <div>
-                        <h3>Projekti</h3>
-                        <ul>
-                            <li><a href="#svi-projekti" id="all-projects">Svi projekti</a></li>
+                <div class="lg:flex lg:justify-between">
+                    <div class="lg:w-1/2 bg-white p-4 mb-4 lg:mb-0 lg:mr-5">
+                        <h3 class="text-xl font-bold mb-2">Projekti</h3>
+                        <ul class="list-none lg:flex lg:flex-wrap">
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div>
+                                <a href="#svi-projekti" id="all-projects">Svi
+                                    projekti</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#u-izgradnji" id="under-construction">u
+                                    izgradnji</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#planirani" id="planned">planirani</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#zavrseni" id="finished">završeni</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#obustavjeni" id="suspended">obustavljeni</a>
+                            </li>
                         </ul>
                     </div>
-                    <div>
-                        <h3>Status projekta</h3>
-                        <ul>
-                            <li><a href="#u-izgradnji" id="under-construction">u izgradnji</a></li>
-                            <li><a href="#planirani" id="planned">planirani</a></li>
-                            <li><a href="#zavrseni" id="finished">završeni</a></li>
-                            <li><a href="#obustavjeni" id="suspended">obustavljeni</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Godina izgradnje</h3>
-                        <ul>
-                            <li><a href="#2023" id="p23">2023</a></li>
-                            <li><a href="#2022" id="p22">2022</a></li>
-                            <li><a href="#2021" id="p21">2021</a></li>
-                            <li><a href="#2020" id="p20">2020</a></li>
-                            <li><a href="#before2020" id="p-before20">
+                    <div class="lg:w-1/2 bg-white p-4">
+                        <h3 class="text-xl font-bold mb-2">Godina izgradnje</h3>
+                        <ul class="list-none lg:flex lg:flex-wrap">
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#2023" id="p23">2023</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#2022" id="p22">2022</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#2021" id="p21">2021</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#2020" id="p20">2020</a>
+                            </li>
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1"
+                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                </div><a href="#before2020" id="p-before20">
                                     < 2020</a>
                             </li>
                         </ul>
                     </div>
                 </div>
+
             </div>
 
             <div id='map-container'></div>

@@ -36,7 +36,7 @@ footer {
     text-align: center;
 }
 
-.filters {
+/* .filters {
     display: flex;
     flex-flow: row wrap;
     justify-content: space-around;
@@ -59,7 +59,7 @@ footer {
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
-}
+} */
 
 .map-section {
     padding: 2rem;
