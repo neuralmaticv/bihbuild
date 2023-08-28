@@ -175,12 +175,14 @@
                                             <h4 class="text-xs text-white text-opacity-60 italic">${project.description}</h4>
                                         </div>
                                         <button class="text-indigo-300 flex-shrink-0 ml-2">
-                                            <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
-                                                stroke-linejoin="round" class="w-6 h-6" viewBox="0 0 24 24">
-                                                <circle cx="12" cy="12" r="1" />
-                                                <circle cx="19" cy="12" r="1" />
-                                                <circle cx="5" cy="12" r="1" />
-                                            </svg>
+                                            <a href="panel/edit" title="Uredi">
+                                                <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
+                                                    stroke-linejoin="round" class="w-6 h-6" viewBox="0 0 24 24">
+                                                    <circle cx="12" cy="12" r="1" />
+                                                    <circle cx="19" cy="12" r="1" />
+                                                    <circle cx="5" cy="12" r="1" />
+                                                </svg>
+                                            </a>
                                         </button>
                                     </div>
                                 `).join('');

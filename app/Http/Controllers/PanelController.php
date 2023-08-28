@@ -86,4 +86,10 @@ class PanelController extends Controller
             'categories' => ProjectCategory::all()
         ]);
     }
+
+    public function edit() {
+        return view('dashboard/edit', [
+            'categories' => ProjectCategory::all()
+        ]);
+    }
 }

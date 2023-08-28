@@ -4,7 +4,7 @@
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 <h2 class="text-2xl font-semibold text-gray-800 mt-5 text-center">Dodajte novo gradilište</h2>
 
-                <form action="{{ route('projects.store') }}" method="POST" class="p-6 space-y-4">
+                <form action="{{ route('project.store') }}" method="POST" class="p-6 space-y-4">
                     @csrf
 
                     <div>
@@ -138,12 +138,12 @@
 
             map = L.map("map-form", {
                 center: {
-                    lat: 44.2257001,
-                    lng: 17.6245741
+                    lat: 44.779123,
+                    lng: 17.199107
                 },
                 zoomControl: false,
                 fullscreenControl: false,
-                zoom: 8,
+                zoom: 10,
                 maxZoom: 19,
                 minZoom: 5,
             });
@@ -166,7 +166,7 @@
         }
 
         initMap()
-        let marker = L.marker([44.778903, 17.198517]).addTo(map);
+        let marker = L.marker([44.779123, 17.199107]).addTo(map);
 
 
         function updateMarker(lat, lng) {
