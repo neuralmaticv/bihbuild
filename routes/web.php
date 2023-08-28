@@ -1,9 +1,8 @@
 <?php
 
-use App\Models\Project;
-use App\Models\ProjectCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\PanelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 
@@ -22,29 +21,11 @@ Route::get('/', function () {
     return view('welcome');
 })->name('main');
 
-Route::get('/panel', function () {
-    if ($user = auth()->user()->roles->contains('name', 'admin')) {
-        $projects = Project::all();
-    } else {
-        $projects = auth()->user()->projects;
-    }
+Route::get('/panel', [PanelController::class, 'index'])->middleware(['auth', 'verified'])->name('panel');
 
-    return view('dashboard/panel', 
-    [
-        'categories' => ProjectCategory::with('projects')->get(),
-        'projects' => $projects
-    ]);
-})->middleware(['auth', 'verified'])->name('panel');
-
-Route::get('/panel/create', function () {
-    return view('dashboard/create', 
-    [
-        'categories' => ProjectCategory::all()
-    ]);
-})->middleware(['auth', 'verified'])->name('projects.create');
+Route::get('/panel/create', [PanelController::class, 'create'])->middleware(['auth', 'verified'])->name('panel.create');
 
 Route::get('/map', [MapController::class, 'index'])->name('map');
-
 
 Route::get('/login', function() {
     return view('auth/login');
@@ -53,7 +34,6 @@ Route::get('/login', function() {
 Route::get('/register', function() {
     return view('auth/register');
 })->name('register');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -64,5 +44,3 @@ Route::middleware('auth')->group(function () {
 Route::get('/panel/get-projects', [ProjectController::class, 'getProjectsByCategory'])->name('get-projects');
 
 require __DIR__.'/auth.php';
-
-
