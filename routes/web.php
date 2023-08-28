@@ -24,6 +24,7 @@ Route::get('/', function () {
 Route::get('/panel', [PanelController::class, 'index'])->middleware(['auth', 'verified'])->name('panel');
 
 Route::get('/panel/create', [PanelController::class, 'create'])->middleware(['auth', 'verified'])->name('panel.create');
+Route::get('/panel/edit', [PanelController::class, 'edit'])->middleware(['auth', 'verified'])->name('panel.edit');
 
 Route::get('/map', [MapController::class, 'index'])->name('map');
 
@@ -39,7 +40,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::post('/panel/create', [ProjectController::class, 'store'])->name('projects.store');
+    Route::post('/panel/create', [ProjectController::class, 'store'])->name('project.store');
+    Route::post('/panel/edit', [ProjectController::class, 'update'])->name('project.update');
 });
 Route::get('/panel/get-projects', [ProjectController::class, 'getProjectsByCategory'])->name('get-projects');
 
