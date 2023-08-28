@@ -5,64 +5,65 @@
             <div class="options-section">
                 <div class="lg:flex lg:justify-between">
                     <div class="lg:w-1/2 bg-white p-4 mb-4 lg:mb-0 lg:mr-5">
-                        <h3 class="text-xl font-bold mb-2">Projekti</h3>
+                        <h3 class="text-xl font-bold mb-2">Status:</h3>
                         <ul class="list-none lg:flex lg:flex-wrap">
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div>
                                 <a href="#svi-projekti" id="all-projects">Svi
                                     projekti</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-active">
                                 </div><a href="#u-izgradnji" id="under-construction">u
                                     izgradnji</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-planned">
                                 </div><a href="#planirani" id="planned">planirani</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-finished">
                                 </div><a href="#zavrseni" id="finished">završeni</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-suspended">
                                 </div><a href="#obustavjeni" id="suspended">obustavljeni</a>
                             </li>
                         </ul>
+                        <h3 class="text-xl font-bold mb-2 mt-4">Kategorija:</h3>
+                        <ul class="list-none lg:flex lg:flex-wrap">
+                            @foreach ($categories as $category)
+                                <li class="mb-2 lg:mr-3 lg:inline-block">
+                                    <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot"></div>
+                                    <a href="#category{{ $category->id }}"
+                                        id="category{{ $category->id }}">{{ str_replace('objekat', '', $category->name) }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+
                     </div>
                     <div class="lg:w-1/2 bg-white p-4">
-                        <h3 class="text-xl font-bold mb-2">Godina izgradnje</h3>
+                        <h3 class="text-xl font-bold mb-2">Godina izgradnje:</h3>
                         <ul class="list-none lg:flex lg:flex-wrap">
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div><a href="#2023" id="p23">2023</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div><a href="#2022" id="p22">2022</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div><a href="#2021" id="p21">2021</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div><a href="#2020" id="p20">2020</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
-                                <div class="w-2 h-2 rounded-full inline-block mr-1"
-                                    style='background-color:rgba(44, 62, 80, 03);'>
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
                                 </div><a href="#before2020" id="p-before20">
                                     < 2020</a>
                             </li>
@@ -97,10 +98,10 @@
         }
 
         const projectStatusColor = {
-            "zavrsen": "#2c6e49",
-            "planiran": "#ffb703",
+            "zavrsen": "#08a045",
+            "u planu": "#8ecae6",
             "obustavljen": "#d62828",
-            "u izgradnji": "#2c3e50",
+            "u izgradnji": "#ffb703",
         }
 
         let originalMarkersData = @json($projects);
@@ -270,6 +271,18 @@
                 filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2020);
             } else if (filterType === 'final_year_before2020') {
                 filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) < 2020);
+            } else if (filterType === 'category1') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 1);
+            } else if (filterType === 'category2') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 2);
+            } else if (filterType === 'category3') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 3);
+            } else if (filterType === 'category4') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 4);
+            } else if (filterType === 'category5') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 5);
+            } else if (filterType === 'category6') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 6);
             }
 
             initMarkers();
@@ -286,5 +299,10 @@
         document.getElementById('p21').addEventListener('click', () => filterProjects('final_year21'));
         document.getElementById('p20').addEventListener('click', () => filterProjects('final_year20'));
         document.getElementById('p-before20').addEventListener('click', () => filterProjects('final_year_before2020'));
+
+        @foreach ($categories as $category)
+            document.getElementById('category{{ $category->id }}').addEventListener('click', () => filterProjects(
+                'category{{ $category->id }}'));
+        @endforeach
     </script>
 </x-app-layout>
