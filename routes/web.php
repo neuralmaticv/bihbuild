@@ -45,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('project.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('project.destroy');
 });
+
 Route::get('/panel/get-projects', [ProjectController::class, 'getProjectsByCategory'])->name('get-projects');
+
+Route::get('/find-nearest-place', [ProjectController::class, 'findNearestPlace']);
 
 require __DIR__.'/auth.php';
