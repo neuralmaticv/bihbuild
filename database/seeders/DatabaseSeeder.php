@@ -17,6 +17,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminRole = Role::create([
+            'name' => 'admin',
+            'description' => 'Administrator',
+            'level' => 0,
+        ]);
+
+        $userRole = Role::create([
+            'name' => 'user',
+            'description' => 'Korisnik',
+            'level' => 1,
+        ]);
+
         $adminUser = User::factory()->create([
             'name' => 'admin',
             'email' => 'admin@bihbuild.com',
@@ -25,8 +37,20 @@ class DatabaseSeeder extends Seeder
 
         $gublUser = User::factory()->create([
             'name' => 'Grad Banja Luka',
-            'email' => 'info@bihbuild.com',
+            'email' => 'bl@bihbuild.com',
             'password' => 'gubanjaluka123',
+        ]);
+
+        $bdUser = User::factory()->create([
+            'name' => 'Brčko Distrikt',
+            'email' => 'bd@bihbuild.com',
+            'password' => 'brcko123',
+        ]);
+
+        $acfbihUser = User::factory()->create([
+            'name' => 'Autoceste FBiH',
+            'email' => 'ac@bihbuild.com',
+            'password' => 'acbih123',
         ]);
 
         $aragostaUser = User::factory()->create([
@@ -41,33 +65,60 @@ class DatabaseSeeder extends Seeder
             'password' => 'gradip123',
         ]);
 
-        $adminRole = Role::create([
-            'name' => 'admin',
-            'description' => 'Administrator',
+        $xyUser = User::factory()->create([
+            'name' => 'XYLLION',
+            'email' => 'xyllion@bihbuild.com',
+            'password' => 'xyllion123',
         ]);
 
-        $userRole = Role::create([
-            'name' => 'user',
-            'description' => 'Korisnik',
+        $vlsUser = User::factory()->create([
+            'name' => 'Velehem-S',
+            'email' => 'velehem@bihbuild.com',
+            'password' => 'velehem123',
         ]);
 
-        DB::table('user_role')->insert([
-            [
-                'user_id' => $adminUser->id,
-                'role_id' => $adminRole->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'role_id' => $userRole->id,
-            ],
-            [
-                'user_id' => $aragostaUser->id,
-                'role_id' => $userRole->id,
-            ],
-            [
-                'user_id' => $gradipUser->id,
-                'role_id' => $userRole->id,
-            ],
+        $zepterUser = User::factory()->create([
+            'name' => 'Zepter',
+            'email' => 'zepter@bihbuild.com',
+            'password' => 'zepter123',
+        ]);
+
+        DB::table('role_user')->insert([[
+            'role_id' => $adminRole->id,
+            'user_id' => $adminUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $gublUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $bdUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $acfbihUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $aragostaUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $gradipUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $xyUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $vlsUser->id,
+        ],
+        [
+            'role_id' => $userRole->id,
+            'user_id' => $zepterUser->id,
+        ]
         ]);
 
         $apartmentCategory = ProjectCategory::create([
@@ -114,6 +165,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 5,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $aragostaUser->id,
         ]);
 
         $aragosta_spo2 = Project::create([
@@ -128,6 +180,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 5,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $aragostaUser->id,
         ]);
         
         $aragosta_spo3 = Project::create([
@@ -142,6 +195,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 7,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $aragostaUser->id,
         ]);
 
         $aragosta_spo4 = Project::create([
@@ -156,25 +210,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 8,
             'project_category_id' => $apartmentCategory->id,
-        ]);
-
-        DB::table('user_project')->insert([
-            [
-                'user_id' => $aragostaUser->id,
-                'project_id' => $aragosta_spo1->id,
-            ],
-            [
-                'user_id' => $aragostaUser->id,
-                'project_id' => $aragosta_spo2->id,
-            ],
-            [
-                'user_id' => $aragostaUser->id,
-                'project_id' => $aragosta_spo3->id,
-            ],
-            [
-                'user_id' => $aragostaUser->id,
-                'project_id' => $aragosta_spo4->id,
-            ],
+            'user_id' => $aragostaUser->id,
         ]);
 
 
@@ -191,6 +227,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 5,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $gradipUser->id,
         ]);
 
         $gradip_spo2 = Project::create([
@@ -204,6 +241,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 4,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $gradipUser->id,
         ]);
 
         $gradip_hotel1 = Project::create([
@@ -218,24 +256,10 @@ class DatabaseSeeder extends Seeder
             'area' => 7365.00,
             'floors' => 3,
             'project_category_id' => $hospitalityCategory->id,
+            'user_id' => $gradipUser->id,
         ]);
 
-        DB::table('user_project')->insert([
-            [
-                'user_id' => $gradipUser->id,
-                'project_id' => $gradip_spo1->id,
-            ],
-            [
-                'user_id' => $gradipUser->id,
-                'project_id' => $gradip_spo2->id,
-            ],
-            [
-                'user_id' => $gradipUser->id,
-                'project_id' => $gradip_hotel1->id,
-            ],
-        ]);
-
-
+        
         # Banja Luka
         $gubl_rekonstrukcija1 = Project::create([
             'name' => 'Rekonstrukcija kuće Milanovića',
@@ -249,6 +273,7 @@ class DatabaseSeeder extends Seeder
             'area' => 4235.00,
             'floors' => 2,
             'project_category_id' => $publicCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_rekonstrukcija2 = Project::create([
@@ -261,6 +286,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2023-06-24',
             'end_date' => '2023-10-01',
             'project_category_id' => $publicCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_infrastruktura1 = Project::create([
@@ -273,6 +299,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2022-11-01',
             'end_date' => '2025-11-01',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_infrastruktura2 = Project::create([
@@ -285,6 +312,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2023-06-01',
             'end_date' => '2023-10-01',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_infrastruktura3 = Project::create([
@@ -297,6 +325,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2023-03-10',
             'end_date' => '2023-04-13',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_infrastruktura4 = Project::create([
@@ -308,6 +337,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Izgradnja najvećeg kružnog toka sa parkom',
             'start_date' => '2023-09-11',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_infrastruktura5 = Project::create([
@@ -319,6 +349,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Izgradnja montažnog kružnog toka',
             'start_date' => '2023-09-04',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $gubl_poslovni = Project::create([
@@ -331,6 +362,7 @@ class DatabaseSeeder extends Seeder
             'floors' => 4,
             'start_date' => '2024-05-05',
             'project_category_id' => $publicCategory->id,
+            'user_id' => $gublUser->id,
         ]);
 
         $bl_hotel1 = Project::create([
@@ -344,38 +376,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2023-05-19',
             'end_date' => '2025-05-01',
             'project_category_id' => $hospitalityCategory->id,
-        ]);
-
-        DB::table('user_project')->insert([
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_infrastruktura1->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_infrastruktura2->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_infrastruktura3->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_infrastruktura4->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_infrastruktura5->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_rekonstrukcija1->id,
-            ],
-            [
-                'user_id' => $gublUser->id,
-                'project_id' => $gubl_rekonstrukcija2->id,
-            ],
-
+            'user_id' => $zepterUser->id,
         ]);
 
         $bl_poslovni1 = Project::create([
@@ -389,6 +390,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2019-04-01',
             'end_date' => '2021-01-01',
             'project_category_id' => $businessCategory->id,
+            'user_id' => $vlsUser->id,
         ]);
 
 
@@ -405,6 +407,7 @@ class DatabaseSeeder extends Seeder
             'area' => 29500.00,
             'floors' => 6,
             'project_category_id' => $apartmentCategory->id,
+            'user_id' => $xyUser->id,
         ]);
 
 
@@ -418,6 +421,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Most Počitelj dužine 980 m. Most Počitelj je kontinurani prednapeti armiranobetonski most sandučastog poprečnog presjeka, građen tehnologijom slobodne konzolne gradnje. Stubovi mosta su visoki 92,97,92,91,88 i 66 m.',
             'start_date' => '2019-06-18',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $acfbihUser->id,
         ]);
 
         $acfbih_infrastruktura2 = Project::create([
@@ -429,6 +433,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Trasa autoceste poddionica Vranduk - Ponirak je dio dionice Poprikuše - Zenica sjever (Donja Gračanica) koja se na sjeveru nastavlja na poddionicu Nemila - Vranduk i na jugu na poddionicu Ponirak - Vraca. Ukupna dužina dionice prema projektu iznosi 5.3 km.',
             'start_date' => '2019-05-15',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $acfbihUser->id,
         ]);
 
 
@@ -442,6 +447,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Projekat revitalizacije kapaciteta Luke Brčko i njena rekonstrukcija.',
             'start_date' => '2022-03-10',
             'project_category_id' => $industryCategory->id,
+            'user_id' => $bdUser->id,
         ]);
 
         $bd_infrastruktura2 = Project::create([
@@ -454,6 +460,7 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2015-08-01',
             'end_date' => '2019-07-12',
             'project_category_id' => $infrastructureCategory->id,
+            'user_id' => $bdUser->id,
         ]);
     }
 }
