@@ -23,6 +23,24 @@ footer {
     align-items: center;
 }
 
+#toggle-options {
+    background-color: #000;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+#toggle-options i {
+    margin-right: 0.5rem;
+}
+
+#toggle-options:hover {
+    background-color: #1a252f;
+}
+
 .options-section {
     padding: 2rem;
     margin-bottom: 1rem;
@@ -36,30 +54,11 @@ footer {
     text-align: center;
 }
 
-/* .filters {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-around;
-    padding: 0;
-    margin: 0;
-    list-style: none;
+.options-section a:hover {
+    color: #2c3e50;
+    font-weight: 900;
+    text-decoration: underline;
 }
-
-.filters div {
-    background: #fff;
-    padding: 1em;
-    width: 300px;
-    height: 200px;
-    margin: 10px;
-    border: 1px solid #fff;
-    border-radius: 15px;
-}
-
-.filters div h3 {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-} */
 
 .map-section {
     padding: 2rem;
@@ -112,31 +111,46 @@ footer {
     width: auto;
     height: 500px;
 }
+
 #map-form {
     width: 100%;
     height: 100%;
 }
 
-@media (max-width: 767px) {
-    .map-view {
-        flex-direction: column;
-    }
-
-    .map-section,
-    .options-section {
-        flex: 1;
-    }
-}
-
 .custom-popup .leaflet-popup-content-wrapper {
     background: #2c3e50;
     color: #fff;
+    max-width: 300px;
+}
+
+.custom-popup .leaflet-popup-content {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.custom-popup .leaflet-popup-content p {
+    margin: 0;
+    margin-bottom: 10px;
 }
 
 .custom-popup .leaflet-popup-content-wrapper a,
 .leaflet-popup-close-button {
     color: rgba(255, 255, 255) !important;
 }
+
+.custom-popup .leaflet-popup-content::-webkit-scrollbar {
+    display: none;
+    /* width: 0.5em; */
+}
+
+/* .custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb {
+    background-color: rgb(255, 183, 3);
+}
+
+.custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(44, 62, 80, 0.9);
+} */
 
 #new-project-btn {
     background-color: rgb(255, 183, 3);
@@ -162,4 +176,30 @@ footer {
 }
 .item-dot-finished {
     background-color: #08a045;
+}
+
+.category-link:hover,
+.active-category-link {
+    color: #ffb703;
+    font-weight: 900;
+}
+
+@media screen and (max-width: 768px) {
+    .map-view {
+        flex-direction: column;
+    }
+
+    .map-section {
+        flex: 1;
+    }
+
+    .custom-popup .leaflet-popup-content-wrapper {
+        max-width: 250px;
+        padding: 5px;
+    }
+    .custom-popup .leaflet-popup-content {
+        max-height: 250px;
+        overflow-y: auto;
+        padding: 2px;
+    }
 }

@@ -10,7 +10,7 @@
             </div>
 
 
-            <div class="bg-indigo-600 text-white flex flex-col" id="project-preview-section">
+            <div class="bg-orange-600 text-white flex flex-col" id="project-preview-section">
                 <div class="p-8 flex flex-1 items-start overflow-auto">
                     <div class="flex-shrink-0 text-sm sticky top-0">
                         @foreach ($categories as $category)
@@ -21,8 +21,9 @@
                                     class="italic text-sm ml-1 text-white text-opacity-60">({{ $category->projects->count() }})</span>
                             </div>
                         @endforeach
+
+                        <p>Legenda:</p>
                         <div class="text-xs text-white text-opacity-70">
-                            <p>Legenda:</p>
                             <ul>
                                 <li>
                                     <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot-finished">
@@ -133,13 +134,17 @@
             link.addEventListener('click', async (event) => {
                 event.preventDefault();
 
-
                 const categoryId = link.getAttribute('data-category-id');
+
+                categoryLinks.forEach(otherLink => {
+                    otherLink.classList.remove('active-category-link');
+                });
 
                 if (categoryId === activeCategoryId) {
                     // Clicked on the same category, hide the projects and reset activeCategoryId
                     projectList.innerHTML = '';
                     activeCategoryId = null;
+
                     return;
                 }
 
@@ -190,6 +195,7 @@
                                     </div>
                                 `).join('');
                 activeCategoryId = categoryId;
+                link.classList.add('active-category-link');
             });
         });
     </script>

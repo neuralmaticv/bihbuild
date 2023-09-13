@@ -3,14 +3,17 @@
     <div class="map-view">
         <div class="map-section">
             <div class="options-section">
-                <div class="lg:flex lg:justify-between">
+                <button id="toggle-options" class="block lg:hidden flex items-center">
+                    <i class="material-icons">filter_list</i> Filteri
+                </button>
+
+                <div id="options-menu" class="hidden lg:flex lg:justify-between">
                     <div class="lg:w-1/2 bg-white p-4 mb-4 lg:mb-0 lg:mr-5">
                         <h3 class="text-xl font-bold mb-2">Status:</h3>
                         <ul class="list-none lg:flex lg:flex-wrap">
                             <li class="mb-2 lg:mr-3 lg:inline-block">
                                 <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
-                                </div>
-                                <a href="#svi-projekti" id="all-projects">Svi
+                                </div><a href="#svi-projekti" id="all-projects">svi
                                     projekti</a>
                             </li>
                             <li class="mb-2 lg:mr-3 lg:inline-block">
@@ -188,6 +191,37 @@
             markers = [];
         }
 
+        const formatTime = (dateString) => {
+            const date = new Date(dateString);
+            const now = new Date();
+
+            const diff = now - date;
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+
+            const options = {
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            };
+
+            const formattedDate = new Date(dateString).toLocaleDateString(undefined, options);
+            const formattedTime = new Date(dateString).toLocaleTimeString();
+
+            if (seconds < 60) {
+                return `upravo sada (${formattedTime} - ${formattedDate})`;
+            } else if (minutes < 60) {
+                return `prije ${minutes}m (${formattedTime} - ${formattedDate})`;
+            } else if (hours < 24) {
+                return `prije ${hours}h (${formattedTime} - ${formattedDate})`;
+            } else {
+                return `prije ${days}d (${formattedTime} - ${formattedDate})`;
+            }
+        };
+
+
         function markerClicked(event, index, data) {
             const marker = markers[index];
 
@@ -203,6 +237,9 @@
                     ${data.floors ? `<p><b>Spratnost:</b> ${data.floors}</p>` : ''}
                     <p><b>Opis:</b><br>${data.description}</</p>
                     @auth
+                        <hr class="border-t-2 border-amber-500 my-3">
+                        <p><b>Objavljen:</b> ${formatTime(data.created_at)}</p>
+                        <p><b>Posljednja izmjena:</b> ${formatTime(data.updated_at)}</p>
                         <a href="projects/${data.id}/edit" title="Uredi" class="flex items-center justify-end mt-3">
                             <i class="material-icons ml-1">edit</i>
                             Uredi
@@ -315,5 +352,15 @@
             document.getElementById('category{{ $category->id }}').addEventListener('click', () => filterProjects(
                 'category{{ $category->id }}'));
         @endforeach
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const toggleButton = document.getElementById("toggle-options");
+            const optionsMenu = document.getElementById("options-menu");
+
+            toggleButton.addEventListener("click", function() {
+                // Toggle the 'hidden' class to show/hide the options menu
+                optionsMenu.classList.toggle("hidden");
+            });
+        });
     </script>
 </x-app-layout>
