@@ -2,22 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Place;
 use App\Models\Project;
-use App\Models\ProjectCategory;
 use Illuminate\Http\Request;
+use App\Models\ProjectCategory;
 use Illuminate\Validation\Rule;
 
 
 class ProjectController extends Controller
 {
-    // stranica za kreiranje projekta
     public function create() {
         return view('dashboard/create', [
             'categories' => ProjectCategory::all()
         ]);
     }
 
-    // stranica za editovanje projekta
     public function edit(Project $project) {
         //dd($project);
 
@@ -27,14 +26,12 @@ class ProjectController extends Controller
         ]);
     }
 
-    // vrati projekte po kategoriji
     public function getProjectsByCategory(Request $request) {
         $categoryId = $request->query('category_id');
         $projects = Project::where('project_category_id', $categoryId)->get();
         return response()->json($projects);
     }
 
-    // sacuvaj novi projekat
     public function store(Request $request) {
         //dd($request->all());
 
@@ -70,13 +67,12 @@ class ProjectController extends Controller
             'floors.integer' => 'Broj spratova projekta nije validan!',
         ]);
 
+        $data['user_id'] = auth()->user()->id;
         $project = Project::create($data);
-        $project->users()->attach(auth()->user()->id);
 
-        return redirect("/map")->with('success', 'Uspješno ste dodali projekat!');
+        return redirect("/map")->with('message', 'Uspješno ste dodali projekat!');
     }
 
-    // azuriraj projekat
     public function update(Request $request, Project $project) {
         // dd($request->all());
         
@@ -112,20 +108,64 @@ class ProjectController extends Controller
             'floors.integer' => 'Broj spratova projekta nije validan!',
         ]);
 
-        // koristimo staticku metodu update za konkretan listing
+        // static method update() on the model
         $project->update($data);
 
         return redirect("/panel")->with('message', 'Uspješno ste ažurirali projekat!');
     }
 
     public function destroy(Project $project) {
-         if (auth()->user()->roles->contains('name', 'admin')) {
+         if (auth()->user()->roles->contains('name', 'admin') || auth()->user()->id == $project->user_id) {
             $project->delete();
 
-            return redirect("/panel")->with('message', 'Obrisan oglas.');
+            return redirect("/panel")->with('message', 'Uspješno ste obrisali projekat!');
         } else {
-            abort(403, 'Unauthorized action.');
+            abort(403, 'Nedozvoljen pristup!');
+        }
+    }
 
+    public function findNearestPlace(Request $request)
+    {
+        function calculateDistance($lat1, $lon1, $lat2, $lon2) {
+            $earthRadius = 6371; // radius of the earth in km
+
+            $lat1 = deg2rad($lat1);
+            $lon1 = deg2rad($lon1);
+            $lat2 = deg2rad($lat2);
+            $lon2 = deg2rad($lon2);
+
+            $latDifference = $lat2 - $lat1;
+            $lonDifference = $lon2 - $lon1;
+
+            $a = sin($latDifference / 2) * sin($latDifference / 2) + cos($lat1) * cos($lat2) * sin($lonDifference / 2) * sin($lonDifference / 2);
+            $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+
+            $distance = $earthRadius * $c; // distance in kilometers
+
+            return $distance;
+        }
+
+        $userLat = $request->input('lat');
+        $userLng = $request->input('lng');
+
+        $places = Place::all(); // fetch all places from the database
+
+        $closestPlace = null;
+        $closestDistance = 10; // maximum distance in km
+
+        foreach ($places as $place) {
+            $distance = calculateDistance($userLat, $userLng, $place->latitude, $place->longitude);
+
+            if ($distance < $closestDistance) {
+                $closestDistance = $distance;
+                $closestPlace = $place;
+            }
+        }
+
+        if ($closestPlace) {
+            return $closestPlace->name;
+        } else {
+            return "Nemamo podatke za mjesto u bazi!";
         }
     }
 }

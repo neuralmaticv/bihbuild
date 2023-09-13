@@ -9,7 +9,7 @@ use App\Models\ProjectCategory;
 class MapController extends Controller
 {
     public function index() {
-        $projects = Project::with('category')->get();
+        $projects = Project::with(['category', 'user'])->get();
         
         return view('map/map', [
             'projects' => $projects,

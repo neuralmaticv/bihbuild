@@ -2,19 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Project;
-use App\Models\ProjectCategory;
 use Illuminate\Http\Request;
+use App\Models\ProjectCategory;
 use LaravelDaily\LaravelCharts\Classes\LaravelChart;
 
 class PanelController extends Controller
 {
-    // pocetna stranica panela
     public function index() {  
         if ($user = auth()->user()->roles->contains('name', 'admin')) {
             $projects = Project::all();
+            $users = User::all();
         } else {
-            $projects = auth()->user()->projects;
+            $projects = Project::all();
+            $users = [];
         }
 
         $chart_options = [
@@ -72,6 +74,7 @@ class PanelController extends Controller
         return view('dashboard.panel', [
             'categories' => ProjectCategory::with('projects')->get(),
             'projects' => $projects,
+            'users' => $users,
             'users_by_m' => $users_by_m,
             'projects_by_status' => $projects_by_status,
             'projects_by_m' => $projects_by_m,
