@@ -25,14 +25,20 @@ class DatabaseSeeder extends Seeder
 
         $gublUser = User::factory()->create([
             'name' => 'Grad Banja Luka',
-            'email' => 'info@banjaluka.rs.ba',
+            'email' => 'info@bihbuild.com',
             'password' => 'gubanjaluka123',
         ]);
 
         $aragostaUser = User::factory()->create([
             'name' => 'Aragosta Invest',
-            'email' => 'office@aragostainvest.com',
+            'email' => 'aragosta@bihbuild.com',
             'password' => 'aragosta123',
+        ]);
+
+        $gradipUser = User::factory()->create([
+            'name' => 'Gradip',
+            'email' => 'gradip@bihbuild.com',
+            'password' => 'gradip123',
         ]);
 
         $adminRole = Role::create([
@@ -56,6 +62,10 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'user_id' => $aragostaUser->id,
+                'role_id' => $userRole->id,
+            ],
+            [
+                'user_id' => $gradipUser->id,
                 'role_id' => $userRole->id,
             ],
         ]);
@@ -91,6 +101,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
+        # Aragosta Invest
         $aragosta_spo1 = Project::create([
             'name' => 'SteLa',
             'status' => 'u izgradnji',
@@ -147,20 +158,6 @@ class DatabaseSeeder extends Seeder
             'project_category_id' => $apartmentCategory->id,
         ]);
 
-        $sarajevo_spo1 = Project::create([
-            'name' => 'Roof Gardens',
-            'status' => 'u izgradnji',
-            'address' => 'Sarajevo - Trebević', 
-            'latitude' => 43.844036,
-            'longitude' =>  18.420087,
-            'description' => 'Roof Gardens se prostire na skoro 30 hiljada kvadratnih metara i raspolagati će sa 126 stanova i pratećim poslovnim segmentom.',
-            'start_date' => '2021-06-19',
-            'end_date' => '2025-07-01',
-            'area' => 29500.00,
-            'floors' => 6,
-            'project_category_id' => $apartmentCategory->id,
-        ]);
-
         DB::table('user_project')->insert([
             [
                 'user_id' => $aragostaUser->id,
@@ -181,6 +178,65 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
+        # Gradip
+        $gradip_spo1 = Project::create([
+            'name' => 'Galop',
+            'status' => 'zavrsen',
+            'address' => 'Gavre Vučkovića',
+            'latitude' => 44.769036,
+            'longitude' => 17.199222,
+            'description' => 'Stambeno - poslovni kompleks smješten na prostoru izmedju ulica Novice Cerovića i Gavre Vučkovića, u blizini Jevrejskog kulturnog centra, Venecija mosta, blizu centra grada, rijeke Vrbasa i Univerziteta, ovu lokaciju čini ovaj spoj veoma atraktivnom.',
+            'start_date' => '2021-07-01',
+            'end_date' => '2023-05-10',
+            'area' => 4235.00,
+            'floors' => 5,
+            'project_category_id' => $apartmentCategory->id,
+        ]);
+
+        $gradip_spo2 = Project::create([
+            'name' => 'Galop 3',
+            'status' => 'u izgradnji',
+            'address' => 'Gavre Vučkovića',
+            'latitude' =>  44.769616,
+            'longitude' => 17.199190,
+            'description' => 'Stambeno - poslovni kompleks smješten na prostoru izmedju ulica Novice Cerovića i Gavre Vučkovića, u blizini Jevrejskog kulturnog centra, Venecija mosta, blizu centra grada, rijeke Vrbasa i Univerziteta, ovu lokaciju čini ovaj spoj veoma atraktivnom.',
+            'start_date' => '2023-08-10',
+            'area' => 4235.00,
+            'floors' => 4,
+            'project_category_id' => $apartmentCategory->id,
+        ]);
+
+        $gradip_hotel1 = Project::create([
+            'name' => 'Banja u Šeheru',
+            'status' => 'u izgradnji',
+            'address' => 'Kragujevačkih i kraljevačkih žrtava', 
+            'latitude' =>  44.747769,
+            'longitude' =>  17.157341,
+            'description' => 'Rekonstrukcija Banjsko-rekreativnog centra u Srpskim Toplicama - Šeher',
+            'start_date' => '2021-04-15',
+            'end_date' => '2024-02-01',
+            'area' => 7365.00,
+            'floors' => 3,
+            'project_category_id' => $hospitalityCategory->id,
+        ]);
+
+        DB::table('user_project')->insert([
+            [
+                'user_id' => $gradipUser->id,
+                'project_id' => $gradip_spo1->id,
+            ],
+            [
+                'user_id' => $gradipUser->id,
+                'project_id' => $gradip_spo2->id,
+            ],
+            [
+                'user_id' => $gradipUser->id,
+                'project_id' => $gradip_hotel1->id,
+            ],
+        ]);
+
+
+        # Banja Luka
         $gubl_rekonstrukcija1 = Project::create([
             'name' => 'Rekonstrukcija kuće Milanovića',
             'status' => 'u izgradnji',
@@ -206,7 +262,6 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2023-10-01',
             'project_category_id' => $publicCategory->id,
         ]);
-
 
         $gubl_infrastruktura1 = Project::create([
             'name' => 'Izgradnja mosta preko rijeke Vrbas',
@@ -244,6 +299,28 @@ class DatabaseSeeder extends Seeder
             'project_category_id' => $infrastructureCategory->id,
         ]);
 
+        $gubl_infrastruktura4 = Project::create([
+            'name' => 'Izgradnja kružnog toka',
+            'status' => 'u izgradnji',
+            'address' => 'raskrsnica ulica: Kralja Petra I Karađorđevića, Bulevar cara Dušana, Tržnička, Zdravka Čelara i Teodora Kolokotronisa',
+            'latitude' =>  44.767958,
+            'longitude' =>  17.188081,
+            'description' => 'Izgradnja najvećeg kružnog toka sa parkom',
+            'start_date' => '2023-09-11',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $gubl_infrastruktura5 = Project::create([
+            'name' => 'Izgradnja kružnog toka',
+            'status' => 'u izgradnji',
+            'address' => 'raskrsnica ulica: Bulevar cara Dušana, Kninska i Vojvode Momčila',
+            'latitude' =>  44.768971,
+            'longitude' =>  17.186539,
+            'description' => 'Izgradnja montažnog kružnog toka',
+            'start_date' => '2023-09-04',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
         $gubl_poslovni = Project::create([
             'name' => 'Naučno-tehnološki park',
             'status' => 'u planu',
@@ -254,30 +331,6 @@ class DatabaseSeeder extends Seeder
             'floors' => 4,
             'start_date' => '2024-05-05',
             'project_category_id' => $publicCategory->id,
-        ]);
-
-        $acfbih_infrastruktura1 = Project::create([
-            'name' => 'Most Počitelj',
-            'status' => 'zavrsen',
-            'address' => 'Počitelj',
-            'latitude' =>  43.149726,
-            'longitude' =>  17.736058,
-            'description' => 'Most Počitelj dužine 980 m. Most Počitelj je kontinurani prednapeti armiranobetonski most sandučastog poprečnog presjeka, građen tehnologijom slobodne konzolne gradnje. Stubovi mosta su visoki 92,97,92,91,88 i 66 m.',
-            'start_date' => '2019-06-18',
-            'end_date' => '2023-07-06',
-            'project_category_id' => $infrastructureCategory->id,
-        ]);
-
-        $bd_infrastruktura2 = Project::create([
-            'name' => 'Obilaznica oko Brčkog',
-            'status' => 'zavrsen',
-            'address' => 'Brčko',
-            'latitude' =>  44.831790,
-            'longitude' =>  18.797805,
-            'description' => 'Obilaznica oko grada Brčko, duga 18,86km',
-            'start_date' => '2015-08-01',
-            'end_date' => '2019-07-12',
-            'project_category_id' => $infrastructureCategory->id,
         ]);
 
         $bl_hotel1 = Project::create([
@@ -291,19 +344,6 @@ class DatabaseSeeder extends Seeder
             'start_date' => '2023-05-19',
             'end_date' => '2025-05-01',
             'project_category_id' => $hospitalityCategory->id,
-        ]);
-
-        $bl_poslovni1 = Project::create([
-            'name' => 'Poslovni kompleks Zenit',
-            'status' => 'zavrsen',
-            'address' => 'Banja Luka',
-            'latitude' =>  44.776644,
-            'longitude' =>  17.197973,
-            'description' => 'Poslovni kompleks',
-            'floors' => 6,
-            'start_date' => '2019-04-01',
-            'end_date' => '2021-01-01',
-            'project_category_id' => $businessCategory->id,
         ]);
 
         DB::table('user_project')->insert([
@@ -321,12 +361,99 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'user_id' => $gublUser->id,
+                'project_id' => $gubl_infrastruktura4->id,
+            ],
+            [
+                'user_id' => $gublUser->id,
+                'project_id' => $gubl_infrastruktura5->id,
+            ],
+            [
+                'user_id' => $gublUser->id,
                 'project_id' => $gubl_rekonstrukcija1->id,
             ],
             [
                 'user_id' => $gublUser->id,
                 'project_id' => $gubl_rekonstrukcija2->id,
             ],
+
+        ]);
+
+        $bl_poslovni1 = Project::create([
+            'name' => 'Poslovni kompleks Zenit',
+            'status' => 'zavrsen',
+            'address' => 'Banja Luka',
+            'latitude' =>  44.776644,
+            'longitude' =>  17.197973,
+            'description' => 'Poslovni kompleks u blizini Administrativnog centra RS i TC Zenit.',
+            'floors' => 6,
+            'start_date' => '2019-04-01',
+            'end_date' => '2021-01-01',
+            'project_category_id' => $businessCategory->id,
+        ]);
+
+
+        # Sarajevo
+        $sarajevo_spo1 = Project::create([
+            'name' => 'Roof Gardens',
+            'status' => 'u izgradnji',
+            'address' => 'Sarajevo - Trebević', 
+            'latitude' => 43.844036,
+            'longitude' =>  18.420087,
+            'description' => 'Roof Gardens se prostire na skoro 30 hiljada kvadratnih metara i raspolagati će sa 126 stanova i pratećim poslovnim segmentom.',
+            'start_date' => '2021-06-19',
+            'end_date' => '2025-07-01',
+            'area' => 29500.00,
+            'floors' => 6,
+            'project_category_id' => $apartmentCategory->id,
+        ]);
+
+
+        # AC FBiH
+        $acfbih_infrastruktura1 = Project::create([
+            'name' => 'Most Počitelj',
+            'status' => 'u izgradnji',
+            'address' => 'Počitelj',
+            'latitude' =>  43.149726,
+            'longitude' =>  17.736058,
+            'description' => 'Most Počitelj dužine 980 m. Most Počitelj je kontinurani prednapeti armiranobetonski most sandučastog poprečnog presjeka, građen tehnologijom slobodne konzolne gradnje. Stubovi mosta su visoki 92,97,92,91,88 i 66 m.',
+            'start_date' => '2019-06-18',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+        $acfbih_infrastruktura2 = Project::create([
+            'name' => 'Poddionica Koridora 5c - Vranduk - Ponirak',
+            'status' => 'obustavljen',
+            'address' => 'Zenica',
+            'latitude' =>  44.297315,
+            'longitude' =>  17.920156,
+            'description' => 'Trasa autoceste poddionica Vranduk - Ponirak je dio dionice Poprikuše - Zenica sjever (Donja Gračanica) koja se na sjeveru nastavlja na poddionicu Nemila - Vranduk i na jugu na poddionicu Ponirak - Vraca. Ukupna dužina dionice prema projektu iznosi 5.3 km.',
+            'start_date' => '2019-05-15',
+            'project_category_id' => $infrastructureCategory->id,
+        ]);
+
+
+        # Brčko Distrikt
+        $bd_infrastruktura1 = Project::create([
+            'name' => 'Rekonsrukcija Luke Brčko',
+            'status' => 'u izgradnji',
+            'address' => 'Brčko',
+            'latitude' =>  44.875941,
+            'longitude' =>  18.820958,
+            'description' => 'Projekat revitalizacije kapaciteta Luke Brčko i njena rekonstrukcija.',
+            'start_date' => '2022-03-10',
+            'project_category_id' => $industryCategory->id,
+        ]);
+
+        $bd_infrastruktura2 = Project::create([
+            'name' => 'Obilaznica oko Brčkog',
+            'status' => 'zavrsen',
+            'address' => 'Brčko',
+            'latitude' =>  44.831790,
+            'longitude' =>  18.797805,
+            'description' => 'Obilaznica oko grada Brčko, duga 18,86km',
+            'start_date' => '2015-08-01',
+            'end_date' => '2019-07-12',
+            'project_category_id' => $infrastructureCategory->id,
         ]);
     }
 }
