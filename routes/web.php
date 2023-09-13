@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\PanelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 
@@ -20,7 +21,7 @@ Route::get('/', function () {
     return view('welcome');
 })->name('main');
 
-Route::get('/panel', [ProjectController::class, 'index'])->middleware(['auth', 'verified'])->name('panel');
+Route::get('/panel', [PanelController::class, 'index'])->middleware(['auth', 'verified'])->name('panel');
 
 Route::get('/projects/create', [ProjectController::class, 'create'])->middleware(['auth', 'verified'])->name('project.create');
 
