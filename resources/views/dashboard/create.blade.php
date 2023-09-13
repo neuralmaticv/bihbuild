@@ -196,6 +196,20 @@
 
             $("#latitude").val(lat);
             $("#longitude").val(lng);
+
+            // get place name from coordinates
+            fetch(`/find-nearest-place?lat=${lat}&lng=${lng}`)
+                .then((response) => {
+                    if (response.ok) {
+                        return response.text();
+                    } else {
+                        throw new Error("error");
+                    }
+                })
+                .then((response) => {
+                    $("#address").val(response);
+                })
+
             updateMarker(lat, lng);
         });
 

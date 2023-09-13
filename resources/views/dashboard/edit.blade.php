@@ -135,7 +135,7 @@
                         <i class='material-icons mr-2'>arrow_back</i>
                         Odustani
                     </button>
-                    @if (auth()->user()->roles->contains('name', 'admin'))
+                    @if (auth()->user()->roles->contains('name', 'admin') || auth()->user()->id === $project->user_id)
                         <form method="POST" action="/projects/{{ $project->id }}">
                             @csrf
                             @method('DELETE')

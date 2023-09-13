@@ -236,10 +236,14 @@
                     ${data.area ? `<p><b>Površina:</b> ${data.area}</p>` : ''}
                     ${data.floors ? `<p><b>Spratnost:</b> ${data.floors}</p>` : ''}
                     <p><b>Opis:</b><br>${data.description}</</p>
+
                     @auth
+                        <p><b>Objavio:</b> ${data.user.name}</p>
                         <hr class="border-t-2 border-amber-500 my-3">
                         <p><b>Objavljen:</b> ${formatTime(data.created_at)}</p>
                         <p><b>Posljednja izmjena:</b> ${formatTime(data.updated_at)}</p>
+                        
+                        
                         <a href="projects/${data.id}/edit" title="Uredi" class="flex items-center justify-end mt-3">
                             <i class="material-icons ml-1">edit</i>
                             Uredi
@@ -247,6 +251,7 @@
                     @endauth
                 </div>
             `;
+
             const popup = L.popup({
                     closeButton: true,
                     className: 'custom-popup'
@@ -358,7 +363,7 @@
             const optionsMenu = document.getElementById("options-menu");
 
             toggleButton.addEventListener("click", function() {
-                // Toggle the 'hidden' class to show/hide the options menu
+                // toggle the hidden class to show/hide the options menu
                 optionsMenu.classList.toggle("hidden");
             });
         });

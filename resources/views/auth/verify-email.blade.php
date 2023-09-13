@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="mb-4 text-sm text-gray-600">
-        {{ __('Hvala vam na registraciji! Pre nego što počnete, molimo vas da potvrdite svoju adresu e-pošte klikom na link koji smo vam upravo poslali. Ako niste dobili mejl, rado ćemo vam poslati još jedan.') }}
+        {{ __('Hvala vam na registraciji! Prije nego što počnete, molimo vas da potvrdite svoju adresu e-pošte klikom na link koji smo vam upravo poslali. Ako niste dobili mejl, rado ćemo vam poslati još jedan.') }}
     </div>
 
     @if (session('status') == 'verification-link-sent')

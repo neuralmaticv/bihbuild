@@ -9,7 +9,6 @@
                 </a>
             </div>
 
-
             <div class="bg-orange-600 text-white flex flex-col" id="project-preview-section">
                 <div class="p-8 flex flex-1 items-start overflow-auto">
                     <div class="flex-shrink-0 text-sm sticky top-0">
@@ -52,107 +51,124 @@
 
                     <div class="flex-1 pl-10">
                         <div class="project-list">
-                            <!-- render projects here -->
+                            <!-- // -->
                         </div>
 
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
-                @if ($user = auth()->user()->roles->contains('name', 'admin'))
+            <div class="p-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
+                    @if ($user = auth()->user()->roles->contains('name', 'admin'))
+                        <div class="p-4">
+                            <div class="bg-white shadow-xl rounded-lg p-6 h-full">
+                                <div class="card-body">
+                                    <p class="font-bold">{{ $users_by_m->options['chart_title'] }}</p>
+                                    {!! $users_by_m->renderHtml() !!}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4">
+                            <div class="bg-white shadow-lg rounded-lg p-6">
+                                <p class="font-bold">Registrovani korisnici i broj projekata</p>
+                                <div class="card-body  lg:max-h-80 md:max-h-40 sm:max-h-40 overflow-y-auto ">
+                                    <ul class="list-none p-0">
+                                        @foreach ($users as $user)
+                                            <li class="flex justify-between items-center mb-4">
+                                                <span>{{ $user->name }}</span>
+                                                <span
+                                                    class="bg-orange-500 text-black py-2 px-2 rounded">{{ $user->projects->count() }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     <div class="p-4">
-                        <div class="bg-white shadow-xl rounded-lg p-6 h-full">
+                        <div class="bg-white shadow-lg rounded-lg p-6 h-full">
                             <div class="card-body">
-                                <h1>{{ $users_by_m->options['chart_title'] }}</h1>
-                                {!! $users_by_m->renderHtml() !!}
+                                <p class="font-bold">{{ $projects_by_m->options['chart_title'] }}</p>
+                                {!! $projects_by_m->renderHtml() !!}
                             </div>
                         </div>
                     </div>
-
                     <div class="p-4">
-                        <!-- ... -->
+                        <div class="bg-white shadow-lg rounded-lg p-6 h-full">
+                            <div class="card-body">
+                                <p class="font-bold">{{ $projects_by_t->options['chart_title'] }}</p>
+                                {!! $projects_by_t->renderHtml() !!}
+                            </div>
+                        </div>
                     </div>
-                @endif
+                    <div class="p-4">
+                        <div class="bg-white shadow-lg rounded-lg p-6 h-full">
+                            <div class="card-body w-80 h-80">
+                                <p class="font-bold">{{ $projects_by_status->options['chart_title'] }}</p>
+                                {!! $projects_by_status->renderHtml() !!}
+                            </div>
+                        </div>
+                    </div>
+                    {!! $projects_by_status->renderChartJsLibrary() !!}
+                    {!! $projects_by_status->renderJs() !!}
+                    {!! $projects_by_m->renderJs() !!}
+                    {!! $projects_by_t->renderJs() !!}
 
-                <div class="p-4">
-                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
-                        <div class="card-body">
-                            <h1>{{ $projects_by_m->options['chart_title'] }}</h1>
-                            {!! $projects_by_m->renderHtml() !!}
-                        </div>
-                    </div>
+                    @if (auth()->user()->roles->contains('name', 'admin'))
+                        {!! $users_by_m->renderJs() !!}
+                    @endif
                 </div>
-                <div class="p-4">
-                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
-                        <div class="card-body">
-                            <h1>{{ $projects_by_t->options['chart_title'] }}</h1>
-                            {!! $projects_by_t->renderHtml() !!}
-                        </div>
-                    </div>
-                </div>
-                <div class="p-4">
-                    <div class="bg-white shadow-lg rounded-lg p-6 h-full">
-                        <div class="card-body w-80 h-80">
-                            <h1>{{ $projects_by_status->options['chart_title'] }}</h1>
-                            {!! $projects_by_status->renderHtml() !!}
-                        </div>
-                    </div>
-                </div>
-                {!! $users_by_m->renderChartJsLibrary() !!}
-                {!! $users_by_m->renderJs() !!}
-                {!! $projects_by_status->renderJs() !!}
-                {!! $projects_by_m->renderJs() !!}
-                {!! $projects_by_t->renderJs() !!}
             </div>
         </div>
-    </div>
 
-    <script>
-        // Get the elements
-        const projectCategoryIcons = {
-            1: "apartment",
-            2: "corporate_fare",
-            3: "hotel",
-            4: "factory",
-            5: "assured_workload",
-            6: "engineering",
-        }
+        <script>
+            const projectCategoryIcons = {
+                1: "apartment",
+                2: "corporate_fare",
+                3: "hotel",
+                4: "factory",
+                5: "assured_workload",
+                6: "engineering",
+            }
 
-        const projectStatusColor = {
-            "zavrsen": "#08a045",
-            "u planu": "#8ecae6",
-            "obustavljen": "#d62828",
-            "u izgradnji": "#ffb703",
-        }
-        const categoryLinks = document.querySelectorAll('.category-link');
-        const projectList = document.querySelector('.project-list');
-        let activeCategoryId = null;
+            const projectStatusColor = {
+                "zavrsen": "#08a045",
+                "u planu": "#8ecae6",
+                "obustavljen": "#d62828",
+                "u izgradnji": "#ffb703",
+            }
+            const categoryLinks = document.querySelectorAll('.category-link');
+            const projectList = document.querySelector('.project-list');
+            let activeCategoryId = null;
 
 
-        // Attach click event to each category link
-        categoryLinks.forEach(link => {
-            link.addEventListener('click', async (event) => {
-                event.preventDefault();
+            // attach click event to each category link
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', async (event) => {
+                    event.preventDefault();
 
-                const categoryId = link.getAttribute('data-category-id');
+                    const categoryId = link.getAttribute('data-category-id');
 
-                categoryLinks.forEach(otherLink => {
-                    otherLink.classList.remove('active-category-link');
-                });
+                    categoryLinks.forEach(otherLink => {
+                        otherLink.classList.remove('active-category-link');
+                    });
 
-                if (categoryId === activeCategoryId) {
-                    // Clicked on the same category, hide the projects and reset activeCategoryId
-                    projectList.innerHTML = '';
-                    activeCategoryId = null;
+                    if (categoryId === activeCategoryId) {
+                        // clicked on the same category, hide the projects and reset activeCategoryId
+                        projectList.innerHTML = '';
+                        activeCategoryId = null;
 
-                    return;
-                }
+                        return;
+                    }
 
-                const response = await fetch(`/panel/get-projects?category_id=${categoryId}`);
-                const projects = await response.json();
+                    const response = await fetch(`/panel/get-projects?category_id=${categoryId}`);
+                    const projects = await response.json();
 
-                // Render projects in the project list
-                projectList.innerHTML = projects.map(project => `
+
+                    // show projects
+                    projectList.innerHTML = projects.map(project => `
                                     <div class="flex mb-8">
                                         <div class="flex flex-col items-center mt-1 mr-2">
                                             <i class='material-icons' style='color:${projectStatusColor[project.status]}'">
@@ -182,6 +198,7 @@
                                             </div>
                                             <h4 class="text-xs text-white text-opacity-60 italic">${project.description}</h4>
                                         </div>
+                                        
                                         <button class="text-slate-300 flex-shrink-0 ml-2">
                                             <a href="projects/${project.id}/edit" title="Uredi">
                                                 <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
@@ -194,9 +211,9 @@
                                         </button>
                                     </div>
                                 `).join('');
-                activeCategoryId = categoryId;
-                link.classList.add('active-category-link');
+                    activeCategoryId = categoryId;
+                    link.classList.add('active-category-link');
+                });
             });
-        });
-    </script>
+        </script>
 </x-app-layout>
