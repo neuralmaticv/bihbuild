@@ -47,11 +47,11 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function roles()
     {
-        return $this->belongsToMany(Role::class, 'user_role');
+        return $this->belongsToMany(Role::class, 'role_user');
     }
 
     public function projects()
     {
-        return $this->belongsToMany(Project::class, 'user_project');
+        return $this->hasMany(Project::class, 'user_id');
     }
 }

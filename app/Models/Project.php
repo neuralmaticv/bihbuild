@@ -16,9 +16,9 @@ class Project extends Model
         return $this->belongsTo(ProjectCategory::class, 'project_category_id');
     }
 
-    public function users()
+    public function user()
     {
-        return $this->belongsToMany(User::class, 'user_project');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function getFinalYear() {
