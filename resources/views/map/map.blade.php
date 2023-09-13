@@ -36,6 +36,10 @@
                         </ul>
                         <h3 class="text-xl font-bold mb-2 mt-4">Kategorija:</h3>
                         <ul class="list-none lg:flex lg:flex-wrap">
+                            <li class="mb-2 lg:mr-3 lg:inline-block">
+                                <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot"></div>
+                                <a href="/map" id="category-all">Sve kategorije</a>
+                            </li>
                             @foreach ($categories as $category)
                                 <li class="mb-2 lg:mr-3 lg:inline-block">
                                     <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot"></div>
@@ -98,6 +102,8 @@
             4: "factory",
             5: "assured_workload",
             6: "engineering",
+            7: "school",
+            8: "museum",
         }
 
         const projectStatusColor = {
@@ -336,6 +342,10 @@
                 filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 5);
             } else if (filterType === 'category6') {
                 filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 6);
+            } else if (filterType === 'category7') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 7);
+            } else if (filterType === 'category8') {
+                filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 8);
             }
 
             initMarkers();

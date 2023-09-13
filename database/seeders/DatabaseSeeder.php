@@ -143,7 +143,7 @@ class DatabaseSeeder extends Seeder
 
         $publicCategory = ProjectCategory::create([
             'name' => 'Javni objekat',
-            'description' => 'Javni objekti, škole, vrtići, bolnice, muzeji, stadioni i sl.',
+            'description' => 'Javni objekti, zdravstvene ustanove, državne institucije, sportski objekti i sl.',
         ]);
 
         $infrastructureCategory = ProjectCategory::create([
@@ -151,6 +151,15 @@ class DatabaseSeeder extends Seeder
             'description' => 'Infrastrukturni objekti, putevi, mostovi, tuneli, vodovodne mreže i sl.',
         ]);
 
+        $educationCategory = ProjectCategory::create([
+            'name' => 'Obrazovni objekat',
+            'description' => 'Obrazovni objekti, škole, vrtići, fakulteti i sl.',
+        ]);
+
+        $cultureCategory = ProjectCategory::create([
+            'name' => 'Kulturni objekat',
+            'description' => 'Kulturni objekti, pozorišta, bioskopi, galerije i sl.',
+        ]);
 
         # Aragosta Invest
         $aragosta_spo1 = Project::create([
@@ -272,7 +281,7 @@ class DatabaseSeeder extends Seeder
             'end_date' => '2024-06-01',
             'area' => 4235.00,
             'floors' => 2,
-            'project_category_id' => $publicCategory->id,
+            'project_category_id' => $cultureCategory->id,
             'user_id' => $gublUser->id,
         ]);
 
@@ -361,7 +370,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'NTP Banja Luka',
             'floors' => 4,
             'start_date' => '2024-05-05',
-            'project_category_id' => $publicCategory->id,
+            'project_category_id' => $educationCategory->id,
             'user_id' => $gublUser->id,
         ]);
 
