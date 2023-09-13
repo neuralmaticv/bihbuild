@@ -131,6 +131,8 @@
                 4: "factory",
                 5: "assured_workload",
                 6: "engineering",
+                7: "school",
+                8: "museum",
             }
 
             const projectStatusColor = {
