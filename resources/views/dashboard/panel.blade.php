@@ -3,7 +3,8 @@
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg lg:w-4/5 md:w-5/6 sm:w-5/6">
             <div class="m-10">
                 <a href="/projects/create">
-                    <button type="submit" class="px-4 py-2 text-black font-bold rounded-lg" id="new-project-btn">
+                    <button type="submit" class="px-4 py-2 text-black font-bold rounded-lg hover:text-white"
+                        id="new-project-btn">
                         Novi projekat
                     </button>
                 </a>
@@ -75,11 +76,35 @@
                                 <div class="card-body lg:max-h-80 md:max-h-40 sm:max-h-40 overflow-y-auto">
                                     <ul class="list-none p-0">
                                         @foreach ($users as $user)
-                                            <li class="flex justify-between items-center mb-4">
-                                                <span>{{ $user->name }}</span>
-                                                <span
-                                                    class="bg-orange-500 text-black py-2 px-2 rounded">{{ $user->projects->count() }}</span>
-                                            </li>
+                                            @if ($user->id !== auth()->user()->id && $user->name !== 'admin')
+                                                <li
+                                                    class="flex justify-between items-center p-4 bg-white shadow-md rounded-lg">
+                                                    <span class="text-lg font-semibold">{{ $user->name }}</span>
+                                                    <span class="flex items-center space-x-2">
+                                                        <span
+                                                            class="bg-orange-500 text-black py-2 px-2 rounded">{{ $user->projects->count() }}</span>
+                                                        @if ($user->roles->contains('name', 'admin'))
+                                                            <form method="POST"
+                                                                action="{{ route('users.removeAdminRole', $user) }}">
+                                                                @csrf
+                                                                <button type="submit"
+                                                                    class="btn btn-primary text-red-500">
+                                                                    <i class="material-icons">admin_panel_settings</i>
+                                                                    Oduzmi privilegije</button>
+                                                            </form>
+                                                        @else
+                                                            <form method="POST"
+                                                                action="{{ route('users.addAdminRole', $user) }}">
+                                                                @csrf
+                                                                <button type="submit"
+                                                                    class="btn btn-primary text-green-500"><i
+                                                                        class="material-icons">admin_panel_settings</i>
+                                                                    Dodaj privilegije</button>
+                                                            </form>
+                                                        @endif
+                                                    </span>
+                                                </li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 </div>

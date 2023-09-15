@@ -132,11 +132,19 @@
 
                     <div class="flex flex-col items-center">
                         <button type="submit"
-                            class="px-4 py-3 bg-green-600 text-white font-bold rounded-xl flex items-center">
+                            class="px-4 py-3 bg-green-600 text-white font-bold rounded-xl flex items-center hover:bg-green-700">
                             <i class='material-icons mr-2'>add_location</i>
                             Dodaj projekat</button>
                     </div>
                 </form>
+                <div class="flex justify-between p-6">
+                    <button type="button"
+                        class="px-4 py-2 bg-slate-300 text-black rounded-lg mt-2 flex items-center hover:bg-orange-500 hover:text-white"
+                        onclick="window.location.href='/panel'">
+                        <i class='material-icons mr-2'>arrow_back</i>
+                        Odustani
+                    </button>
+                </div>
             </div>
         </div>
     </div>

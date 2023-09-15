@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
@@ -44,6 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/projects/create', [ProjectController::class, 'store'])->name('project.store');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('project.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('project.destroy');
+    Route::post('/users/{user}/add-admin-role', [UserController::class, 'addAdminRole'])->name('users.addAdminRole');
+    Route::post('/users/{user}/remove-admin-role', [UserController::class, 'removeAdminRole'])->name('users.removeAdminRole');
 });
 
 Route::get('/panel/get-projects', [ProjectController::class, 'getProjectsByCategory'])->name('get-projects');

@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $bdUser = User::factory()->create([
-            'name' => 'Brčko Distrikt',
+            'name' => 'Vlada Brčko distrikta',
             'email' => 'bd@bihbuild.com',
             'password' => 'brcko123',
         ]);
@@ -446,7 +446,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        # Brčko Distrikt
+        # Brčko distrikt
         $bd_infrastruktura1 = Project::create([
             'name' => 'Rekonsrukcija Luke Brčko',
             'status' => 'u izgradnji',
