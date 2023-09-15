@@ -128,7 +128,7 @@
                     lng: 17.6245741
                 },
                 zoomControl: false,
-                zoom: 8,
+                zoom: 7,
                 maxZoom: 19,
                 minZoom: 5,
             });

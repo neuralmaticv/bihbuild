@@ -58,8 +58,8 @@ class PanelController extends Controller
             'report_type' => 'group_by_relationship',
             'model' => 'App\Models\Project',
 
-            'relationship_name' => 'category', // represents function user() on Transaction model
-            'group_by_field' => 'name', // users.name
+            'relationship_name' => 'category',
+            'group_by_field' => 'name',
 
             'aggregate_function' => 'count',
             'aggregate_field' => 'amount',

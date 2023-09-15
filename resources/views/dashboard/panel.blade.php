@@ -72,7 +72,7 @@
                         <div class="p-4">
                             <div class="bg-white shadow-lg rounded-lg p-6">
                                 <p class="font-bold">Registrovani korisnici i broj projekata</p>
-                                <div class="card-body  lg:max-h-80 md:max-h-40 sm:max-h-40 overflow-y-auto ">
+                                <div class="card-body lg:max-h-80 md:max-h-40 sm:max-h-40 overflow-y-auto">
                                     <ul class="list-none p-0">
                                         @foreach ($users as $user)
                                             <li class="flex justify-between items-center mb-4">

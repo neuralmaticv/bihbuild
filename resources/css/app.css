@@ -42,7 +42,7 @@ footer {
 }
 
 .options-section {
-    padding: 2rem;
+    padding: 1rem;
     margin-bottom: 1rem;
     background-color: #ffb703;
     opacity: 0.8;
@@ -140,6 +140,10 @@ footer {
 }
 
 .custom-popup .leaflet-popup-content::-webkit-scrollbar {
+    display: none;
+}
+
+.card-body::-webkit-scrollbar {
     display: none;
 }
 
