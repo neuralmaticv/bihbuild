@@ -88,7 +88,7 @@
                                                                 action="{{ route('users.removeAdminRole', $user) }}">
                                                                 @csrf
                                                                 <button type="submit"
-                                                                    class="btn btn-primary text-red-500">
+                                                                    class="btn btn-primary text-red-500 hover:text-red-700">
                                                                     <i class="material-icons">admin_panel_settings</i>
                                                                     Oduzmi privilegije</button>
                                                             </form>
@@ -97,7 +97,7 @@
                                                                 action="{{ route('users.addAdminRole', $user) }}">
                                                                 @csrf
                                                                 <button type="submit"
-                                                                    class="btn btn-primary text-green-500"><i
+                                                                    class="btn btn-primary text-green-500 hover:text-green-700"><i
                                                                         class="material-icons">admin_panel_settings</i>
                                                                     Dodaj privilegije</button>
                                                             </form>

@@ -43,7 +43,7 @@
                             @foreach ($categories as $category)
                                 <li class="mb-2 lg:mr-3 lg:inline-block">
                                     <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot"></div>
-                                    <a href="#category{{ $category->id }}"
+                                    <a href="#{{ strtolower(str_replace('objekat', '', $category->name)) }}"
                                         id="category{{ $category->id }}">{{ str_replace('objekat', '', $category->name) }}</a>
                                 </li>
                             @endforeach
@@ -51,7 +51,7 @@
 
                     </div>
                     <div class="lg:w-1/2 bg-white p-4">
-                        <h3 class="text-xl font-bold mb-2">Godina izgradnje:</h3>
+                        <h3 class="text-xl font-bold mb-2">Godina početka radova:</h3>
                         <ul class="list-none lg:flex lg:flex-wrap">
                             <li class="mb-2 lg:mr-3 lg:inline-block">
                                 <div class="w-2 h-2 rounded-full inline-block mr-1 item-dot">
@@ -321,15 +321,15 @@
             } else if (filterType === 'suspended') {
                 filteredMarkers = originalMarkersData.filter(project => project.status === 'obustavljen');
             } else if (filterType === 'final_year23') {
-                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2023);
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.start_date) === 2023);
             } else if (filterType === 'final_year22') {
-                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2022);
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.start_date) === 2022);
             } else if (filterType === 'final_year21') {
-                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2021);
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.start_date) === 2021);
             } else if (filterType === 'final_year20') {
-                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) === 2020);
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.start_date) === 2020);
             } else if (filterType === 'final_year_before2020') {
-                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.end_date) < 2020);
+                filteredMarkers = originalMarkersData.filter(project => extractYearFromDate(project.start_date) < 2020);
             } else if (filterType === 'category1') {
                 filteredMarkers = originalMarkersData.filter(project => project.project_category_id === 1);
             } else if (filterType === 'category2') {

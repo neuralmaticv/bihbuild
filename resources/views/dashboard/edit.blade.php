@@ -31,13 +31,15 @@
                         <div id="map-form"></div>
                     </div>
                     <div>
-                        <label for="latitude" class="block font-medium text-gray-700">Latitude*</label>
+                        <label for="latitude" class="block font-medium text-gray-700">Geo. širina
+                            (latitude)*</label>
                         <input type="number" step="any" id="latitude" name="latitude"
                             class="mt-1 p-2 border rounded-lg w-full" value="{{ $project->latitude }}" required>
                     </div>
 
                     <div>
-                        <label for="longitude" class="block font-medium text-gray-700">Longitude*</label>
+                        <label for="longitude" class="block font-medium text-gray-700">Geo. dužina
+                            (longitude)*</label>
                         <input type="number" step="any" id="longitude" name="longitude"
                             class="mt-1 p-2 border rounded-lg w-full" value="{{ $project->longitude }}" required>
                     </div>
@@ -210,6 +212,20 @@
 
             $("#latitude").val(lat);
             $("#longitude").val(lng);
+
+            // get place name from coordinates
+            fetch(`/find-nearest-place?lat=${lat}&lng=${lng}`)
+                .then((response) => {
+                    if (response.ok) {
+                        return response.text();
+                    } else {
+                        throw new Error("error");
+                    }
+                })
+                .then((response) => {
+                    $("#address").val(response);
+                })
+
             updateMarker(lat, lng);
         });
 

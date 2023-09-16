@@ -37,7 +37,7 @@
                                 $lat = request('latitude');
                             }
                         @endphp
-                        <label for="latitude" class="block font-medium text-gray-700">Latitude*</label>
+                        <label for="latitude" class="block font-medium text-gray-700">Geo. širina (latitude)*</label>
                         <input type="number" step="any" id="latitude" name="latitude"
                             class="mt-1 p-2 border rounded-lg w-full" value="{{ $lat }}" required>
                     </div>
@@ -50,7 +50,7 @@
                                 $lng = request('longitude');
                             }
                         @endphp
-                        <label for="longitude" class="block font-medium text-gray-700">Longitude*</label>
+                        <label for="longitude" class="block font-medium text-gray-700">Geo. dužina (longitude)*</label>
                         <input type="number" step="any" id="longitude" name="longitude"
                             class="mt-1 p-2 border rounded-lg w-full" value="{{ $lng }}" required>
                     </div>
